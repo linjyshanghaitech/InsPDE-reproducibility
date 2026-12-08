@@ -5,6 +5,15 @@ geometric rejection and optional search restraints through small C hooks and a
 Fortran patch. It is a modified HOLE workflow; standard HOLE alone does not apply
 these constraints. No custom DP/SLSQP cavity solver is used here.
 
+![Constrained HOLE cavity profiles and representative human A2A receptor structures](../docs/assets/gpcr_hole_cavity_figure4b.png)
+
+*Main Figure 4B: receptor-balanced cavity-radius profiles for five human class A
+GPCR neighborhoods, with representative human A2A snapshots showing the selected
+HOLE-path radius envelopes. Heights are relative to BW6.44 Cα. Bands, strokes
+and shading show the 45–55%, 25–75% and 5–95% weighted percentile ranges.
+This panel illustrates the manuscript analysis; the single-frame demo below
+reproduces the core-profile calculation, not the full cohort analysis.*
+
 ## Build
 
 Install a C compiler, GNU Fortran, make and patch. Obtain the HOLE2 source from

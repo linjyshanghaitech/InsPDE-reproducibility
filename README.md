@@ -68,7 +68,6 @@ not install those programs, adaptations, model weights or prepared features.
 ├── LICENSE_STATUS.md                # Scope and third-party exceptions
 ├── PROVENANCE.json                  # Source provenance and source hashes
 ├── SHA256SUMS                       # Distributed-file checksums
-├── VALIDATION.md / VALIDATION.json  # Earlier method-validation evidence
 ├── PROJECT_AUDIT.md                 # Current documentation/dependency audit
 ├── adaptive_sampling/
 │   ├── __main__.py                  # python -m adaptive_sampling
@@ -281,9 +280,8 @@ python -m unittest discover -s tests -v
 
 The eight offline tests cover sampling invariants, degenerate/invalid input,
 cavity geometry and configuration consistency. They do not launch HOLE, Glide or
-AI models. Earlier real-data and build checks are documented in
-[VALIDATION.md](VALIDATION.md); the current project audit is in
-[PROJECT_AUDIT.md](PROJECT_AUDIT.md).
+AI models. Earlier real-data and build-check records are archived locally;
+the project audit is in [PROJECT_AUDIT.md](PROJECT_AUDIT.md).
 
 - Output/build directories must be new or empty; choose a new directory for each
   run. There is no resume or overwrite CLI option.

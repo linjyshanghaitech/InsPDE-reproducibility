@@ -25,8 +25,8 @@ requirements files, existing documentation and ignore rules were inspected.
 The 17 Python/C source files are unchanged from the preceding source checksums;
 this audit changes documentation, dependency manifests and ignore rules only.
 Existing native-build hashes were rechecked against all four binaries and their
-current C hooks. The scientific native-build/repeat evidence remains documented
-in `VALIDATION.md`; this documentation audit did not rerun the full native search.
+current C hooks. The scientific native-build/repeat records are archived locally
+and are not distributed; this documentation audit did not rerun the full native search.
 
 ## Documentation changes
 

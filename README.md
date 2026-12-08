@@ -1,15 +1,20 @@
 # InsPDE reproducibility materials
 
-**Jinyu Lin**
+[**InsPDE website**](https://intpdd.slst.shanghaitech.edu.cn/inspde/home)
 
-**ShanghaiTech University**
-
-**linjy2022@shanghaitech.edu.cn**
+InsPDE: A unified, analysis-ready resource for protein conformational dynamics across
+experimental and simulation datasets [Manuscript submitted for publication].
+ShanghaiTech University.
 
 This project provides selected computational methods and input examples used in
 InsPDE: density-adaptive ensemble sampling, constrained HOLE cavity profiles and
 A2A docking configurations. The public repository contains selected methods rather than the complete
 InsPDE database, website or production pipeline.
+
+![Construction workflow of InsPDE and InsPDE-Lite](docs/assets/inspde_workflow.png)
+
+*Main Figure 1: construction workflow of InsPDE and InsPDE-Lite. This repository
+provides the selected reproducibility modules described below.*
 
 ## Problem and implemented functions
 
@@ -54,6 +59,7 @@ not install those programs, adaptations, model weights or prepared features.
 ```text
 .
 ├── README.md
+├── docs/assets/inspde_workflow.png  # Manuscript Figure 1 workflow
 ├── requirements.txt                 # Core Python dependencies and offline tests
 ├── requirements-cavity.txt          # Core dependencies plus MDTraj
 ├── requirements-tested.txt          # Tested top-level Python dependency versions

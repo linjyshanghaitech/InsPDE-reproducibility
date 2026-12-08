@@ -1,11 +1,5 @@
 # Constrained HOLE single-frame profiles
 
-Jinyu Lin
-
-ShanghaiTech University
-
-linjy2022@shanghaitech.edu.cn
-
 This package retains HOLE's native layer-by-layer simulated annealing. It adds
 geometric rejection and optional search restraints through small C hooks and a
 Fortran patch. It is a modified HOLE workflow; standard HOLE alone does not apply

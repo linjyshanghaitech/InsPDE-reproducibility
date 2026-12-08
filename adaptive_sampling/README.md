@@ -1,11 +1,5 @@
 # Density-adaptive sampling
 
-Jinyu Lin
-
-ShanghaiTech University
-
-linjy2022@shanghaitech.edu.cn
-
 From the repository root, install `requirements.txt`, then run:
 
 ```bash

@@ -13,6 +13,10 @@ this license was added.
 
 ## Third-party exceptions
 
+- `docs/assets/inspde_workflow.png` reproduces manuscript Figure 1. Third-party
+  database names and logos in the figure retain their owners' rights and are not
+  relicensed under this repository's MIT License.
+
 - `gpcr_hole_cavity/patches/holcal.f.diff` contains context from upstream HOLE2
   Fortran code and modifications to it. Preserve the upstream Apache License 2.0
   terms and attribution; the root MIT License does not replace them.

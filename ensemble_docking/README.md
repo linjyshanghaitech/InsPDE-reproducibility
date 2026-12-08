@@ -1,11 +1,5 @@
 # A2A input configuration examples
 
-Jinyu Lin
-
-ShanghaiTech University
-
-linjy2022@shanghaitech.edu.cn
-
 The shared example ligand is **CHEMBL78659**, shown in main Figure 5F. Its exact
 submitted SMILES and InChIKey are recorded in `provenance.json`. Each method has a
 `static/` and `ensemble/` example: 4EIY chain A versus A2A_WT_template_01. Each

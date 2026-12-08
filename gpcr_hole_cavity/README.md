@@ -44,7 +44,7 @@ and the frozen transform for that exact topology/frame. Verify the topology hash
 recorded in it. The transform was derived by Kabsch fitting shared identity-matched
 TM1–TM5/TM7 CA atoms, excluding landmark positions, to the production reference;
 height zero is the 6.44 CA. It is not a reusable transform for other frames.
-Install the extraction dependencies with `python -m pip install -r requirements-cavity.txt`
+Install the shared dependencies with `python -m pip install -r requirements.txt`
 from the project root, then:
 
 ```bash

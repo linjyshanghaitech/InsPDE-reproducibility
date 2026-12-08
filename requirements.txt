@@ -1,5 +1,8 @@
-numpy>=1.24,<3
-scipy>=1.10,<2
-numba>=0.59,<1
-PyYAML>=6,<7
-# Optional PDB/XTC extraction is installed via requirements-cavity.txt.
+# Direct dependency versions tested with Python 3.10.12 on Linux x86_64.
+# Includes MDTraj for PDB/XTC preparation; external native tools are installed separately.
+# This is not a complete transitive dependency lock file.
+numpy==1.26.4
+scipy==1.15.3
+numba==0.61.0
+PyYAML==6.0.2
+mdtraj==1.10.3

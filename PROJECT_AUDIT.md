@@ -37,17 +37,17 @@ operational limitations and license status. Each usage claim maps to current
 arguments or output-writing code. The three-frame JSON example and its documented
 CLI/API outputs were executed in a separate working directory.
 
-Module documentation retains the method details and clarifies optional MDTraj
-installation. Author name, affiliation and email are displayed in separate
+Module documentation retains the method details. MDTraj is included in the
+shared requirements file. Author name, affiliation and email are displayed in separate
 paragraphs. No new computational feature or service is claimed.
 
 ## Dependencies and environment
 
 | Requirement | Evidence and action |
 |---|---|
-| Core dependencies | Actual imports require NumPy, SciPy and Numba; PyYAML is needed by configuration tests. `requirements.txt` covers them. |
-| Optional structure reader | MDTraj is imported inside the preparation CLI. Added installable `requirements-cavity.txt`, including the core requirements. |
-| Tested versions | Added `requirements-tested.txt` with observed direct-dependency versions. It is explicitly not a full transitive lock file. |
+| Dependencies | `requirements.txt` pins NumPy, SciPy, Numba, PyYAML and MDTraj to the tested direct-dependency versions. |
+| Structure reader | MDTraj is imported inside the preparation CLI and included in the shared requirements file. |
+| Tested versions | The single requirements file pins direct dependencies; it is not a full transitive lock file. |
 | Python packaging | There is no `pyproject.toml`/`setup.py`; commands run as modules from the project root. No installable console script is claimed. |
 | Native tools | HOLE requires an external pinned checkout, C/GNU Fortran, make, patch, ar and ranlib; compiler runtime libraries must remain available. |
 | Environment variables | Public Python code does not read application environment variables or dotenv. Inputs/options are supplied explicitly; no `.env.example` is necessary. |
@@ -57,12 +57,12 @@ The local system Python 3.10.12 lacks ensurepip, so standard `python3 -m venv`
 failed. No system package was installed. The README documents the missing
 venv/ensurepip prerequisite and an alternative using an existing `uv` installation.
 A new isolated environment was created with uv 0.11.21 and
-`include-system-site-packages = false`; installing `requirements-tested.txt`
+`include-system-site-packages = false`; installing the five pinned dependencies
 succeeded. Eight tests passed there, as did all five CLI help entry points.
 
 Tested direct dependencies are NumPy 1.26.4, SciPy 1.15.3, Numba 0.61.0,
 PyYAML 6.0.2 and MDTraj 1.10.3. The installer resolved transitive dependencies;
-this audit does not assert compatibility with every version in the broad ranges.
+the requirements file does not lock transitive dependencies or system libraries.
 
 ## Ignore rules and local material
 

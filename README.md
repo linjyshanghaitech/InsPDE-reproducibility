@@ -42,8 +42,8 @@ per condition; they do not execute the complete docking experiment.
   dependency combinations have not been verified.
 - NumPy, SciPy and Numba: sampling, geometry and compiled numerical kernels.
 - PyYAML: reading configuration examples in the test suite.
-- MDTraj: optional PDB/XTC reading for the cavity preparation CLI. It is not needed
-  for metric-only sampling, offline tests, or preparation from coordinate arrays.
+- MDTraj: PDB/XTC reading for the cavity preparation CLI, included in the shared
+  requirements file. Metric-only sampling does not use it.
 - C and external HOLE2 Fortran source: constrained native HOLE search. Building
   requires GNU Fortran supporting `-fallow-argument-mismatch`, a compatible C
   compiler, GNU make, patch, ar and ranlib. The tested compilers are GNU Fortran
@@ -60,9 +60,7 @@ not install those programs, adaptations, model weights or prepared features.
 .
 ├── README.md
 ├── docs/assets/inspde_workflow.png  # Manuscript Figure 1 workflow
-├── requirements.txt                 # Core Python dependencies and offline tests
-├── requirements-cavity.txt          # Core dependencies plus MDTraj
-├── requirements-tested.txt          # Tested top-level Python dependency versions
+├── requirements.txt                 # Tested direct dependencies, including MDTraj
 ├── .gitignore
 ├── LICENSE                         # MIT license for original InsPDE material
 ├── LICENSE_STATUS.md                # Scope and third-party exceptions
@@ -121,25 +119,10 @@ source .venv/bin/activate
 uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-To use the PDB/XTC preparation CLI, install the optional dependency set:
-
-```bash
-python -m pip install -r requirements-cavity.txt
-```
-
-For the recorded Python 3.10 validation versions instead of the version ranges:
-
-```bash
-python -m pip install -r requirements-tested.txt
-```
-
-For a uv-created environment without pip, use `uv pip install --python
-.venv/bin/python -r requirements-cavity.txt` or `-r requirements-tested.txt`
-instead of the corresponding `python -m pip install` command.
-
-The tested requirements pin direct dependencies, not the full transitive
-dependency tree or system libraries. Pip resolves the declared package
-constraints; broad version ranges do not imply that every combination was tested.
+The single `requirements.txt` installs dependencies for sampling, PDB/XTC cavity
+preparation and offline tests. It pins the five direct dependencies to the tested
+Python 3.10 versions; transitive dependencies and system libraries are not locked.
+HOLE compilers and external docking programs require separate installation.
 
 ## Environment and input configuration
 

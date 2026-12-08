@@ -5,6 +5,13 @@
 *Supplementary Figure S5A: density estimation, candidate partition trees, joint
 pruning and sample allocation, and weighted density reconstruction.*
 
+![Full RMSD–Rg landscape and sampled-frame coverage](../docs/assets/adaptive_sampling_landscape.svg)
+
+*[IPDE00047065](https://intpdd.slst.shanghaitech.edu.cn/inspde/case/IPDE00047065):
+1,001 Full frames → 97 Sampled frames (90.3% fewer). These website SVG exports
+share axes and color scales. Both backgrounds show the Full-ensemble landscape;
+the right panel overlays sampled frames rather than re-estimating density.*
+
 From the repository root, install `requirements.txt`, then run:
 
 ```bash

@@ -1,6 +1,14 @@
 /* Author: Jinyu Lin
  * Affiliation: ShanghaiTech University
  * Contact: linjy2022@shanghaitech.edu.cn
+ *
+ * HOLE method: Smart OS, Neduvelil JG, Wang X, Wallace BA, Sansom MSP (1996).
+ * HOLE: A program for the analysis of the pore dimensions of ion channel structural models.
+ * Journal of Molecular Graphics 14(6):354-360, 376.
+ * https://doi.org/10.1016/S0263-7855(97)00009-X
+ * HOLE2 source: https://github.com/osmart/hole2
+ * Upstream terms: third_party/HOLE_LICENSE (Apache-2.0).
+ * InsPDE adds geometric constraints; these are not part of standard HOLE.
  */
 /* Local calibration hooks for native HOLE. Geometry in Angstrom.
  * These are NEW constraints, not part of standard HOLE.

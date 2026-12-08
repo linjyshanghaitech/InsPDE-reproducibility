@@ -92,3 +92,20 @@ If no complete valid path exists, it exits with an error and retains diagnostics
 This module covers the 145-layer core profile. Terminal extension analyses in the
 paper used a separate anchored native-HOLE search; they are not reproduced by this
 core-profile demo. Cohort scheduling, plotting and statistics are outside this module.
+
+## HOLE attribution and citation
+
+This module builds and invokes a source-modified version of
+[HOLE2](https://github.com/osmart/hole2). Please cite the original HOLE method
+when publishing results obtained with this module:
+
+Smart, O. S., Neduvelil, J. G., Wang, X., Wallace, B. A. & Sansom, M. S. P.
+(1996). HOLE: A program for the analysis of the pore dimensions of ion channel
+structural models. *Journal of Molecular Graphics* **14**(6), 354–360, 376.
+[doi:10.1016/S0263-7855(97)00009-X](https://doi.org/10.1016/S0263-7855(97)00009-X).
+
+The InsPDE wrappers and geometric constraints are additions to HOLE. Upstream
+license and attribution are retained in [third_party/HOLE_LICENSE](third_party/HOLE_LICENSE)
+and [third_party/NOTICE](third_party/NOTICE); citing the method does not replace
+those license obligations. The pinned source revision is in
+[patches/upstream.json](patches/upstream.json).

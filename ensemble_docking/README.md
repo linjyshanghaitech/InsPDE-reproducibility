@@ -9,6 +9,16 @@ Static repeats used seeds 1–40; ensemble used seed 1 for each of 40 templates.
 Glide used 40 prepared ligand starting conformations instead of seeds. Both arms
 requested up to 200 poses per compound and method; failed outputs were not topped up.
 
+![Supplementary Figure S17: static and ensemble docking workflow](../docs/assets/ensemble_docking_figure_s17.png)
+
+*Supplementary Figure S17 summarizes receptor-template selection, the matched
+static/ensemble sampling budgets, and pose clustering and score–activity analysis.
+The figure covers both A2A and IDH1; this module supplies only the A2A
+CHEMBL78659 configuration examples described above. The supplied scoring recipe
+uses Glide in-place scoring with the supplied heavy-atom coordinates preserved.
+Template selection, prediction, clustering and plotting are not implemented by
+these configuration files.*
+
 ## Files and interpretation
 
 - `af3/*/input.json`: actual archived AlphaFold 3 input with path substitution;

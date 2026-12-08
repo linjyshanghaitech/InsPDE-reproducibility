@@ -5,9 +5,10 @@ submitted SMILES and InChIKey are recorded in `provenance.json`. Each method has
 `static/` and `ensemble/` example: 4EIY chain A versus A2A_WT_template_01. Each
 example represents slot 01 (seed 1, up to five candidates), **one member** of the
 full 40-slot design. It does not reproduce all ensemble sampling by itself.
-Static repeats used seeds 1–40; ensemble used seed 1 for each of 40 templates.
-Glide used 40 prepared ligand starting conformations instead of seeds. Both arms
-requested up to 200 poses per compound and method; failed outputs were not topped up.
+The static design uses seeds 1–40; the ensemble design uses seed 1 for each of
+40 templates. Glide uses 40 prepared ligand starting conformations instead of
+seeds. Both arms request up to 200 poses per compound and method; failed outputs
+are not replenished.
 
 ![Supplementary Figure S17: static and ensemble docking workflow](../docs/assets/ensemble_docking_figure_s17.png)
 
@@ -27,7 +28,7 @@ these configuration files.*
   `runtime.yaml` records command-line options (not an additional Boltz input).
 - `physdock1/*/overrides.txt`: actual Hydra-style inference overrides, one per line.
   Prepared CCD, system pickle, MSA and pocket features are required. The production
-  run used the `A2A_PhysDock_stereo_guard_v1_2` adaptation; these files do not supply
+  setup uses the `A2A_PhysDock_stereo_guard_v1_2` adaptation; these files do not supply
   that adaptation or the prepared features.
 - `bioemu2/*/parameters.yaml`: a documented **parameter record for the InsPDE
   template-guided adaptation**, not a native BioEmu2 configuration. Running the

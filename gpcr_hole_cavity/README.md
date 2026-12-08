@@ -41,9 +41,9 @@ Manually download the **Full** topology and aligned trajectory for
 Use one-based Full frame **668**, the P3 representative. No structure or trajectory
 is bundled. `examples/IPDE00038001_frame668.json` supplies the seven-helix CA mapping
 and the frozen transform for that exact topology/frame. Verify the topology hash
-recorded in it. The transform was derived by Kabsch fitting shared identity-matched
-TM1–TM5/TM7 CA atoms, excluding landmark positions, to the production reference;
-height zero is the 6.44 CA. It is not a reusable transform for other frames.
+recorded in it. The stored transform represents a Kabsch fit of shared
+identity-matched TM1–TM5/TM7 CA atoms, excluding landmark positions, to the
+production reference; height zero is the 6.44 CA. It is not a reusable transform for other frames.
 Install the shared dependencies with `python -m pip install -r requirements.txt`
 from the project root, then:
 
@@ -79,7 +79,7 @@ helix centers with a 3 Å Gaussian weighting scale, sampled at quarter-layer spa
 Complete valid paths maximize
 `S = dz*sum(r_j) - beta*sum(||u_(j+1)-u_j||²)/dz`, where beta=0.5 Å, r is raw
 atom-surface clearance and u=(x,z) is the lateral center. S has units Å².
-The ranking weight was calibrated empirically; it is not a physical energy parameter.
+The ranking weight is an empirical calibration parameter, not a physical energy parameter.
 Search restraint energies do not replace physical radius values. No cached
 reference radius or reference path is read during search or path selection.
 
@@ -90,7 +90,7 @@ validity checks, selected path and input/binary hashes; `runs/` retains native l
 If no complete valid path exists, it exits with an error and retains diagnostics.
 
 This module covers the 145-layer core profile. Terminal extension analyses in the
-paper used a separate anchored native-HOLE search; they are not reproduced by this
+paper use a separate anchored native-HOLE search; they are not reproduced by this
 core-profile demo. Cohort scheduling, plotting and statistics are outside this module.
 
 ## HOLE attribution and citation

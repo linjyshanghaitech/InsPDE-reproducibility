@@ -26,8 +26,8 @@ provides the selected reproducibility modules described below.*
 
 ## Installation
 
-Run commands from the repository root. Python dependencies were tested with
-Python 3.10.12 on Linux x86_64:
+Run commands from the repository root. The tested environment uses Python
+3.10.12 on Linux x86_64:
 
 ```bash
 python3 -m venv .venv

@@ -98,5 +98,6 @@ HOLE's separate license and attribution remain included.
 The initial documentation audit did not initialize, stage, commit or upload a
 repository. Subsequent author approval authorized licensing updates, selection
 of the `main` branch, pre-commit safety checks and a local initial commit.
-No remote repository creation or upload is part of that approved local work.
+The author subsequently supplied the public repository URL, and the reviewed
+source was published at https://github.com/linjyshanghaitech/InsPDE-reproducibility.
 No Overleaf files were changed.

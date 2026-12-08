@@ -8,7 +8,7 @@
 
 This project provides selected computational methods and input examples used in
 InsPDE: density-adaptive ensemble sampling, constrained HOLE cavity profiles and
-A2A docking configurations. It is a local author-review package, not the complete
+A2A docking configurations. The public repository contains selected methods rather than the complete
 InsPDE database, website or production pipeline.
 
 ## Problem and implemented functions
@@ -94,7 +94,7 @@ they are not supplied inputs or installed model directories.
 
 ## Installation
 
-Extract the review archive, open a terminal in this directory, and create an
+Download the repository source archive, extract it, open a terminal in this directory, and create an
 isolated environment. No package installation entry point is defined: there is no
 `pyproject.toml` or `setup.py`, so run the module commands from this project root.
 

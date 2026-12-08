@@ -33,7 +33,8 @@ validator was rerun on the real output and its reason field has a regression tes
 
 - Original InsPDE material is now licensed under MIT after author confirmation.
   The HOLE patch and retained upstream notices keep their Apache 2.0 terms;
-  see `LICENSE_STATUS.md`. No remote upload has been performed.
+  see `LICENSE_STATUS.md`. The reviewed source is published at
+  https://github.com/linjyshanghaitech/InsPDE-reproducibility.
 - The real HOLE check covers one official frame, not a rerun of the entire cohort.
   This release implements the core 145-layer profile; terminal extensions are not included.
 - The example transform is fixed to Full frame 668 and the hashed topology.

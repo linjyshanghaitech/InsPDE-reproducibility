@@ -64,9 +64,7 @@ not install those programs, adaptations, model weights or prepared features.
 ├── .gitignore
 ├── LICENSE                         # MIT license for original InsPDE material
 ├── LICENSE_STATUS.md                # Scope and third-party exceptions
-├── PROVENANCE.json                  # Source provenance and source hashes
 ├── SHA256SUMS                       # Distributed-file checksums
-├── PROJECT_AUDIT.md                 # Current documentation/dependency audit
 ├── adaptive_sampling/
 │   ├── __main__.py                  # python -m adaptive_sampling
 │   ├── workflow.py                  # Metric input, public API and output writing
@@ -263,8 +261,8 @@ python -m unittest discover -s tests -v
 
 The eight offline tests cover sampling invariants, degenerate/invalid input,
 cavity geometry and configuration consistency. They do not launch HOLE, Glide or
-AI models. Earlier real-data and build-check records are archived locally;
-the project audit is in [PROJECT_AUDIT.md](PROJECT_AUDIT.md).
+AI models. Earlier real-data, build-check and release-audit records are archived
+locally.
 
 - Output/build directories must be new or empty; choose a new directory for each
   run. There is no resume or overwrite CLI option.

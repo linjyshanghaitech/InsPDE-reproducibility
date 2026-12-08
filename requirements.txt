@@ -1,0 +1,5 @@
+numpy>=1.24,<3
+scipy>=1.10,<2
+numba>=0.59,<1
+PyYAML>=6,<7
+# Optional PDB/XTC extraction is installed via requirements-cavity.txt.

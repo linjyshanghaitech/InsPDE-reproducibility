@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-08",
+  "environment": {
+    "python": "3.10.12",
+    "platform": "Linux-5.15.0-60-generic-x86_64-with-glibc2.35",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "numba": "0.61.0",
+    "PyYAML": "6.0.2",
+    "mdtraj": "1.10.3",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0",
+    "gfortran": "GNU Fortran (conda-forge gcc 16.2.0-7) 16.2.0"
+  },
+  "offline_tests": {
+    "passed": 8,
+    "failed": 0,
+    "isolated_copy_passed": true
+  },
+  "sampling_real_cases": [
+    {
+      "entry_id": "IPDE00000265",
+      "n_full": 20,
+      "n_selected": 20,
+      "repeated_ids_and_weights_identical": true,
+      "exact_density_noise": 0.0,
+      "input_sha256": {
+        "rmsd_all.json": "96e958fecc8eccb97789274182d60afe516a6664a4552be5c276ed359165ede9",
+        "rg_all.json": "b8037465ae4f220ef9499b9e290adf986dce96bf0f0652723b062c05c05b638a"
+      }
+    },
+    {
+      "entry_id": "IPDE00000613",
+      "n_full": 100,
+      "n_selected": 39,
+      "repeated_ids_and_weights_identical": true,
+      "exact_density_noise": 0.09862954207283452,
+      "input_sha256": {
+        "rmsd_all.json": "0008a3db8f45c00aa9fd3357aa761c38d23bdefc0c4fde7662a2df7a29fcf9be",
+        "rg_all.json": "b5e38f13eb8c907ba9755d020f42d072c0b739412a782a6c44dd56f50979e6e7"
+      }
+    }
+  ],
+  "hole": {
+    "official_entry": "IPDE00038001",
+    "full_frame_one_based": 668,
+    "preparation_heavy_atoms": 2384,
+    "preparation_matches_original_coordinates_and_radii": true,
+    "clean_build_variants": 4,
+    "all_build_hashes_match_production": true,
+    "binary_hashes": {
+      "base": "d79fbe51978358f7e832591e0f922a83230b5ace8726211e2a5fd8dde145320b",
+      "central": "e706ab3405f1acd21de83b604b7e1d87df55fc5f32ecfc7c977ed2e81c3b0637",
+      "taper": "e2b49b4c505d91bf49e017e48b443986b9079a9c03e4d309d3bad0f75feb7419",
+      "guide": "6f566bdb38414d87f218ba48b733c19b87785807cef0e43c7601356a8a248c0e"
+    },
+    "upstream_compared_files": 291,
+    "upstream_mismatches": [],
+    "native_runs_per_repeat": 328,
+    "eligible_paths_per_repeat": 318,
+    "layers": 145,
+    "repeated_centers_and_radii_identical": true,
+    "selected_geometry": {
+      "valid": true,
+      "reason": "accepted",
+      "min_clearance_A": 1.1986398899358837,
+      "min_envelope_margin_A": 5.06703322067018,
+      "min_segment_clearance_A": 1.198082521437827,
+      "max_lateral_step_A": 0.4050320729997162,
+      "score_A2": 69.8369324006556
+    }
+  },
+  "docking": {
+    "target": "A2A",
+    "compound": "CHEMBL78659",
+    "methods": 5,
+    "conditions_per_method": 2,
+    "actual_AF3_and_Boltz_input_archive": true,
+    "syntax_and_parameter_checks_passed": true,
+    "external_inference_run": false
+  },
+  "limitations": [
+    "The HOLE demo covers the 145-layer core, not terminal extension/cohort analyses.",
+    "The frame-668 example transform is specific to that frame/topology.",
+    "PhysDock/BioEmu2 configuration examples do not include production adaptations or prepared features.",
+    "Only one real HOLE frame was tested; this is not a new cohort validation.",
+    "Exact sample IDs depend on metric precision, case seed key and numerical environment."
+  ],
+  "license": {
+    "original_material": "MIT",
+    "copyright": "2026 Jinyu Lin",
+    "third_party_scope": "HOLE Fortran patch and retained license/notice remain subject to upstream Apache-2.0 terms; see LICENSE_STATUS.md"
+  }
+}

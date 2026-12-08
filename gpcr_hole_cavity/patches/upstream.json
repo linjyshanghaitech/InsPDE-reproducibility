@@ -1,0 +1,6 @@
+{
+  "upstream": "https://github.com/osmart/hole2",
+  "commit": "a8eaf6121ba66625446933f4acd7d6aa336dbb47",
+  "holcal_f_sha256": "9a1f2696dca2a9a2517add69d491fcad226defe878827180cd2973dd5a3e3db2",
+  "patched_holcal_f_sha256": "c6013cfdbe21efefcf43f3820bc27d8286241a1b908c51c5164603abb5670f52"
+}

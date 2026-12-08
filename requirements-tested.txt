@@ -1,0 +1,8 @@
+# Top-level dependency versions tested with Python 3.10.12 on Linux x86_64.
+# This is not a complete transitive dependency lock file.
+-r requirements-cavity.txt
+numpy==1.26.4
+scipy==1.15.3
+numba==0.61.0
+PyYAML==6.0.2
+mdtraj==1.10.3

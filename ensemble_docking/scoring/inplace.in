@@ -1,0 +1,12 @@
+GRIDFILE inputs/grids/paired_receptor_grid.zip
+LIGANDFILE inputs/ligands/predicted_pose_prepared.sdf
+FORCEFIELD OPLS_2005
+PRECISION SP
+DOCKING_METHOD inplace
+CANONICALIZE False
+POSTDOCK False
+POSTDOCKLIGMIN False
+POSES_PER_LIG 1
+LIG_VSCALE 0.8
+POSE_OUTTYPE ligandlib_sd
+WRITE_CSV True

@@ -1,0 +1,3 @@
+# Core dependencies plus the optional trajectory reader used by the preparation CLI.
+-r requirements.txt
+mdtraj>=1.10,<2

@@ -1,0 +1,3 @@
+HOLE2 upstream: Oliver Smart and contributors; https://github.com/osmart/hole2
+Upstream source is not bundled. Fortran hooks and InsPDE constraints modify upstream behavior.
+See HOLE_LICENSE (Apache License 2.0) and patches/upstream.json.

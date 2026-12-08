@@ -1,0 +1,10 @@
+GRIDFILE inputs/grids/ensemble_01.zip
+LIGANDFILE inputs/ligands/CHEMBL78659_conformer_01.sdf
+DOCKING_METHOD confgen
+PRECISION SP
+CANONICALIZE False
+POSES_PER_LIG 5
+POSTDOCK True
+POSTDOCK_NPOSE 5
+POSE_OUTTYPE ligandlib_sd
+WRITE_CSV True

@@ -1,0 +1,88 @@
+{
+  "prepared_by": "Jinyu Lin",
+  "affiliation": "ShanghaiTech University",
+  "email": "linjy2022@shanghaitech.edu.cn",
+  "date": "2026-12-08",
+  "source_records": [
+    {
+      "source": "All/InsPDE_process_pipeline/pipeline/sampling.py",
+      "release": "adaptive_sampling/workflow.py (pseudo_energy copied, I/O adapted)",
+      "sha256": "c8a27d5bc3dd4c3a59f866ca148bba5515e4a3d72187ba40d81b7b096debee47"
+    },
+    {
+      "source": "article/overleaf/adaptive_sampling_handoff_20261201/src/InsPDE/pipeline/energy_sampler.py",
+      "release": "adaptive_sampling/energy_sampler.py",
+      "sha256": "c4dc3e1690e1bf68d8198a0b658d955d5048be3c24f1c7c608663bb4c149fbbf"
+    },
+    {
+      "source": "article/overleaf/SI_text/HOLE_path_recovery_20261205/build/hole2/src/custom_constraints.c",
+      "release": "gpcr_hole_cavity/hooks/base.c",
+      "sha256": "5b2c9d41a226388cbdec32874e4efdaf887dd5e938db82743ecc233e6787b458"
+    },
+    {
+      "source": "article/overleaf/SI_text/HOLE_path_recovery_20261205/build_central/hole2/src/custom_constraints.c",
+      "release": "gpcr_hole_cavity/hooks/central.c",
+      "sha256": "b33bc2f6461ef5d9502675134cb222a03289a21a875eb42e45413ae0127f0791"
+    },
+    {
+      "source": "article/overleaf/SI_text/HOLE_path_recovery_20261205/build_taper/hole2/src/custom_constraints.c",
+      "release": "gpcr_hole_cavity/hooks/taper.c",
+      "sha256": "4a641804848fe4acc36d7108f904239cba1a8f9aadb625966622f2320ef385e9"
+    },
+    {
+      "source": "article/overleaf/SI_text/HOLE_path_recovery_20261205/build_guide/hole2/src/custom_constraints.c",
+      "release": "gpcr_hole_cavity/hooks/guide.c",
+      "sha256": "ee609bf202e89857b2a3c0c47b382900af3cdfeae5d109a7490389a5f7751182"
+    },
+    {
+      "source": "article/A2A/docking_all50_20261201/em_inputs_snapshot/src/run_task.py",
+      "sha256": "ec5fd641e3b32e686c495c2bdeea877f92fdc42305a36e2b6f4863c5117e8804",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    },
+    {
+      "source": "article/A2A/docking_all50_20261201/em_inputs_snapshot/src/run_bioemu_pilot.py",
+      "sha256": "745b364d9dad971efe0a9e0360a53148b15cfdad3eb30a13594a367d8b0ba7f4",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    },
+    {
+      "source": "article/A2A/docking_all50_20261201/em_inputs_snapshot/src/build_bioemu.py",
+      "sha256": "7cbfa8dcca8c5c4d00d439dff93dcec009ffaa52a1185694b0a80b630e89e4b0",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    },
+    {
+      "source": "article/A2A/docking_all50_20261201/em_inputs_snapshot/all_tasks.json",
+      "sha256": "72368516e28f0ef9f6e02737023656661e2db07090e7ec84005196fac5fe5eb7",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    },
+    {
+      "source": "article/A2A/docking_all50_20261201/postprocess_glide_topology_v2/em_snapshot/score_v2/kor_reference/scoring_config.json",
+      "sha256": "552769134c765da654d413dc31103fa83231359d729a29227ef8d7fde4229821",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    },
+    {
+      "source": "article/overleaf/SI_text/HOLE_path_recovery_20261205/scripts/multistart.py",
+      "sha256": "c7ddc266b33a44a60731e47a40626ef7c2850b9e2b91f3c90106dd6a8bc365a4",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    },
+    {
+      "source": "article/overleaf/SI_text/HOLE_path_recovery_20261205/scripts/test_centrality.py",
+      "sha256": "f79ffbf1b368bd10d582d40e95437c0266c07e871f294fa7792f37f47566adea",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    },
+    {
+      "source": "article/overleaf/SI_text/HOLE_path_recovery_20261205/scripts/test_native_refinement.py",
+      "sha256": "752b70e5c141888955113b9eff73c0f3ec7f070c93f3d88152ce7add0968f5cb",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    },
+    {
+      "source": "article/overleaf/SI_text/HOLE_path_recovery_20261205/scripts/test_endpoint_guide.py",
+      "sha256": "506c19d785ad232af070a18700329a019f4a97adf252af3a5b83a70e624ef765",
+      "release": "adapted into module implementation/configuration; original analysis scripts not distributed"
+    }
+  ],
+  "adaptations": {
+    "adaptive_sampling": "Numerical core unchanged; production pseudo-energy copied; metric-only CLI/API and provenance added. Public demo uses official IPDE ID as case seed key.",
+    "gpcr_hole_cavity": "Exact production C hooks and Fortran patch; new portable preparation, builder and single-frame runner. High-precision native centers used for selection and validation.",
+    "ensemble_docking": "Actual archived AF3/Boltz slot01 inputs, absolute paths replaced; runtime settings and other methods transcribed from production task/launcher records. Only configuration examples."
+  }
+}

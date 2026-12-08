@@ -1,0 +1,55 @@
+--- a/src/holcal.f
++++ b/src/holcal.f
+@@ -232,7 +232,9 @@
+ C equivalent radius for connolly routine
+       DOUBLE PRECISION		REQUIV
+ 
++      INTEGER CUSTEXIT, CUSTOK
+ C end of decs ******************
++      CALL CUST_INIT(SAMPLE, ATNO, ATXYZ, ATVDW)
+ 
+ ! if we are doing PEG_WRITEALL then need to output vital channel statistics
+ ! to top of sph file
+@@ -255,6 +257,8 @@
+ 
+ C line 10 - do until the end of channel is found
+ 10    CONTINUE
++      CALL CUST_BOUND(LOWCEN, CUSTEXIT)
++      IF (CUSTEXIT.EQ.1) GOTO 800
+ 
+ C 20/11/95 flush the output stream
+         IF (NOUT.EQ.6) CALL FLUSH6
+@@ -338,6 +342,7 @@
+           ENDIF
+ 
+ 
++      CALL CUST_EVAL(NEWCEN, NEWENG)
+ C lowest energy found?
+           IF ( NEWENG .LT. LOWENG ) THEN
+       	    LOWSTP    = ICOUNT
+@@ -476,6 +481,12 @@
+ 
+ C finished MCSTEPS
+ 20      CONTINUE
++      CALL CUST_FINAL(LOWCEN, LOWENG, CUSTOK)
++      IF (CUSTOK.EQ.0) THEN
++        WRITE(NOUT,*) "CUSTOM_NO_FEASIBLE_PROBE", LOWCEN(2)
++        GOTO 800
++      ENDIF
++      CALL CUST_ACCEPT(LOWCEN)
+ 
+ C 21/6/94 - problem when doing spherebox option
+ C is that degree of refinement due to Monte Carlo
+@@ -784,10 +795,12 @@
+         ENDIF
+ 
+ 
++800   CONTINUE
+ C have we looked down from the initial point?
+ 	IF (SAMPLE.GT.0D0) THEN
+ C change direction
+ 	  SAMPLE = -SAMPLE
++      CALL CUST_ACCEPT(STRCEN(1,0))
+ C back to original point
+ 	  LOWCEN(1) = STRCEN(1,0) + SAMPLE*CVECT(1)
+ 	  LOWCEN(2) = STRCEN(2,0) + SAMPLE*CVECT(2)

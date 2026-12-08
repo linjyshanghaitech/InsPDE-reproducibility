@@ -54,12 +54,8 @@ its case-specific seed, matching the production rule. Use the original productio
 case directory name to reproduce its seed; using an official IPDE identifier is a
 stable public-demo convention but may select different IDs.
 
-The public website contains an older selection. A previous check of rounded
-public 1AWO metrics gave 39 retained frames with current code, but different IDs
-from its legacy 39-frame sample. Tests freeze **current implementation** outputs
-and do not force agreement with old website selections. The present local source
-metrics may differ in precision from the public downloads; input hashes identify
-which data were used for a validation run.
+Exact sampled IDs depend on metric precision, case seed and numerical environment.
+Legacy website selections can differ from current-code outputs.
 
 `energy_sampler.py` preserves the verified numerical core, including development
 helpers for other precision targets. The supported paper API above exposes only

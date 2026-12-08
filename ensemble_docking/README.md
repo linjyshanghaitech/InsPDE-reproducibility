@@ -26,7 +26,6 @@ these configuration files.*
 - `boltz2/*/input.yaml`: actual archived Boltz-2 input with path substitution;
   `runtime.yaml` records command-line options (not an additional Boltz input).
 - `physdock1/*/overrides.txt`: actual Hydra-style inference overrides, one per line.
-  `overrides.yaml` is a readable equivalent, not a new native input schema.
   Prepared CCD, system pickle, MSA and pocket features are required. The production
   run used the `A2A_PhysDock_stereo_guard_v1_2` adaptation; these files do not supply
   that adaptation or the prepared features.

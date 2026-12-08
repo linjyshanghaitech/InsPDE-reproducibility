@@ -1,4 +1,4 @@
-# InsPDE reproducibility materials
+# InsPDE
 
 [**InsPDE website**](https://intpdd.slst.shanghaitech.edu.cn/inspde/home)
 

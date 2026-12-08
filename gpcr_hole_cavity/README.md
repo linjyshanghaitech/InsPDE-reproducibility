@@ -1,9 +1,7 @@
 # Constrained HOLE single-frame profiles
 
-This package retains HOLE's native layer-by-layer simulated annealing. It adds
-geometric rejection and optional search restraints through small C hooks and a
-Fortran patch. It is a modified HOLE workflow; standard HOLE alone does not apply
-these constraints. No custom DP/SLSQP cavity solver is used here.
+This module adds geometric constraints to HOLE's native layer-by-layer simulated
+annealing through C hooks and a Fortran patch.
 
 ![Constrained HOLE cavity profiles and representative human A2A receptor structures](../docs/assets/gpcr_hole_cavity_figure4b.png)
 
@@ -11,12 +9,13 @@ these constraints. No custom DP/SLSQP cavity solver is used here.
 GPCR neighborhoods, with representative human A2A snapshots showing the selected
 HOLE-path radius envelopes. Heights are relative to BW6.44 Cα. Bands, strokes
 and shading show the 45–55%, 25–75% and 5–95% weighted percentile ranges.
-This panel illustrates the manuscript analysis; the single-frame demo below
-reproduces the core-profile calculation, not the full cohort analysis.*
+The demo below covers single-frame core profiles, excluding terminal extensions
+and cohort analyses.*
 
 ## Build
 
-Install a C compiler, GNU Fortran, make and patch. Obtain the HOLE2 source from
+Install C/GNU Fortran compilers, make, patch, ar and ranlib. GNU Fortran must
+support `-fallow-argument-mismatch`. Obtain the HOLE2 source from
 https://github.com/osmart/hole2 at commit
 `a8eaf6121ba66625446933f4acd7d6aa336dbb47`. Keep upstream licensing files with that
 checkout. From the release repository root:
@@ -25,14 +24,10 @@ checkout. From the release repository root:
 python -m gpcr_hole_cavity.build --source /path/to/hole2 --build-dir /path/to/new_hole_build --fc gfortran
 ```
 
-The builder verifies the original `holcal.f` hash, applies the inspectable patch,
-and builds base, central, taper and guide variants from clean objects. An explicit
-`--fc /path/to/gfortran` accepts an existing compiler; no compiler or binary is
-redistributed. Logs and binary/source hashes are recorded in the build directory.
-The source snapshot hash and commit reference are recorded in `patches/upstream.json`.
-The hash check certifies the patched source file; the full upstream checkout must
-still be the specified revision. HOLE's Apache 2.0 license and an attribution
-notice are retained in `third_party/`.
+The builder checks `holcal.f`, applies the patch and builds base, central, taper
+and guide variants, recording logs and hashes. Use the exact upstream revision
+in `patches/upstream.json`; the file hash does not verify the entire checkout.
+Compiler runtime libraries must remain available.
 
 ## Official frame example
 
@@ -79,9 +74,8 @@ helix centers with a 3 Å Gaussian weighting scale, sampled at quarter-layer spa
 Complete valid paths maximize
 `S = dz*sum(r_j) - beta*sum(||u_(j+1)-u_j||²)/dz`, where beta=0.5 Å, r is raw
 atom-surface clearance and u=(x,z) is the lateral center. S has units Å².
-The ranking weight is an empirical calibration parameter, not a physical energy parameter.
-Search restraint energies do not replace physical radius values. No cached
-reference radius or reference path is read during search or path selection.
+The ranking weight is empirical. Radii represent atom-surface clearance, not
+restraint energies; selection does not read cached reference paths or radii.
 
 `profile.npz`/`profile.csv` retain all 145 heights, accepted centers and physical
 radii. The runner reads high-precision `accepted_centers.txt`, without interpolation,
@@ -89,23 +83,14 @@ smoothing or correction of radii. `provenance.json` records every candidate,
 validity checks, selected path and input/binary hashes; `runs/` retains native logs.
 If no complete valid path exists, it exits with an error and retains diagnostics.
 
-This module covers the 145-layer core profile. Terminal extension analyses in the
-paper use a separate anchored native-HOLE search; they are not reproduced by this
-core-profile demo. Cohort scheduling, plotting and statistics are outside this module.
-
 ## HOLE attribution and citation
 
-This module builds and invokes a source-modified version of
-[HOLE2](https://github.com/osmart/hole2). Please cite the original HOLE method
-when publishing results obtained with this module:
+Please cite the original HOLE method:
 
 Smart, O. S., Neduvelil, J. G., Wang, X., Wallace, B. A. & Sansom, M. S. P.
 (1996). HOLE: A program for the analysis of the pore dimensions of ion channel
 structural models. *Journal of Molecular Graphics* **14**(6), 354–360, 376.
 [doi:10.1016/S0263-7855(97)00009-X](https://doi.org/10.1016/S0263-7855(97)00009-X).
 
-The InsPDE wrappers and geometric constraints are additions to HOLE. Upstream
-license and attribution are retained in [third_party/HOLE_LICENSE](third_party/HOLE_LICENSE)
-and [third_party/NOTICE](third_party/NOTICE); citing the method does not replace
-those license obligations. The pinned source revision is in
-[patches/upstream.json](patches/upstream.json).
+Retain the upstream [license](third_party/HOLE_LICENSE) and
+[attribution](third_party/NOTICE) when distributing modified HOLE software.

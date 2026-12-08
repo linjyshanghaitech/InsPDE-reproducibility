@@ -18,9 +18,9 @@ Download **Full** RMSD/Rg JSON through the official entry pages:
 | [IPDE00000265](https://intpdd.slst.shanghaitech.edu.cn/inspde/case/IPDE00000265) | 1AB2 | P00519 | 20 | Retain-all branch |
 | [IPDE00000613](https://intpdd.slst.shanghaitech.edu.cn/inspde/case/IPDE00000613) | 1AWO | P00519 | 100 | Compression branch |
 
-Data are not bundled or downloaded automatically. JSON must contain `xAxis.data`
-with IDs 1..N and one or more `series[].data` arrays concatenating to N values.
-Use the Full reference metrics unchanged. Do not recompute RMSD against the sample.
+Each JSON contains `xAxis.data` with IDs 1..N and finite `series[].data`
+values totaling N frames. Multiple series concatenate in order. Both inputs
+represent the same Full ensemble; retain their references and units.
 
 ```python
 from adaptive_sampling import sample_metrics
@@ -31,33 +31,27 @@ result = sample_metrics(rmsd, rg, case_id="IPDE00000613")
 
 The complete pooled ensemble defines the dimensionless pseudo-energy
 `E_i = (log(p_max/p_i) - min(log(p_max/p))) / ptp(log(p_max/p))`.
-Equal-density inputs receive zero scores. Density estimation and singular-data
-fallbacks match the current production `pseudo_energy` function. RMSD/Rg are
+Equal-density inputs receive zero scores. RMSD/Rg are
 standardized before the 96×96 density-grid design. Two energy bands seed the
 candidate partition forest. Axis-aligned cuts at quartiles generate a KD-tree-like
 candidate hierarchy; dynamic programming selects its pruning and integer quotas.
-The paper-facing API fixes epsilon=0.10 and T=20. Ensembles with N<=20 retain all
+The API fixes epsilon=0.10 and T=20. Ensembles with N<=20 retain all
 frames; otherwise K=min(N,max(K_noise,21)).
 
 Within stratum h, m_h of N_h frames are drawn without replacement. A selected
 frame receives `w_i=N_h/(N*m_h)`; weights sum to one. Reconstructed sample density
 must use these weights and the **Full** density bandwidth. The reported exact
-noise is a design-based expected KDE sampling error, not a realized discrepancy
-bound for every individual random draw or a biological accuracy estimate.
+noise measures expected KDE sampling error; it does not bound each realized draw.
 
 `frames.csv` contains selected IDs, weights and inherited metrics;
 `pseudo_energy_all.json` contains all Full frames plus selection flags;
 `provenance.json` records settings, derived seed, hashes, IDs and weights.
 An optional API `condition_index` vector maps selected frames to source conditions.
 The base seed defaults to 20261013; SHA256 of sorted JSON `{case, seed}` supplies
-its case-specific seed, matching the production rule. Use the original production
-case directory name to reproduce its seed; using an official IPDE identifier is a
-stable public-demo convention but may select different IDs.
+its case-specific seed. Reproducing production selections requires the original
+case directory name as the seed key; official IPDE IDs provide stable demo seeds.
 
 Exact sampled IDs depend on metric precision, case seed and numerical environment.
 Legacy website selections can differ from current-code outputs.
 
-`energy_sampler.py` preserves the verified numerical core, including development
-helpers for other precision targets. The supported paper API above exposes only
-the agreed epsilon/T settings. This module selects IDs/weights; it does not extract
-trajectories or perform preprocessing/structural analysis.
+This module returns frame IDs and weights; trajectory extraction is separate.

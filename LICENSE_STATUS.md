@@ -1,11 +1,5 @@
 # License scope
 
-Jinyu Lin
-
-ShanghaiTech University
-
-linjy2022@shanghaitech.edu.cn
-
 The original InsPDE code, original documentation and authored configuration
 examples in this package are licensed under the MIT License in the root `LICENSE`.
 Copyright (c) 2026 Jinyu Lin. The author confirmed the licensing decision before

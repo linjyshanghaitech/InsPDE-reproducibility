@@ -1,5 +1,10 @@
 # Density-adaptive sampling
 
+![Supplementary Figure S5A: density-adaptive sampling workflow](../docs/assets/adaptive_sampling_figure_s5a.png)
+
+*Supplementary Figure S5A: density estimation, candidate partition trees, joint
+pruning and sample allocation, and weighted density reconstruction.*
+
 From the repository root, install `requirements.txt`, then run:
 
 ```bash

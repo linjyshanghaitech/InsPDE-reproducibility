@@ -7,7 +7,7 @@ experimental and simulation datasets [Manuscript submitted for publication].
 ShanghaiTech University.
 
 This repository provides InsPDE adaptive sampling, constrained HOLE cavity
-profiling and A2A docking input examples.
+profiling and IDH1 R132H docking input examples.
 
 ![Construction workflow of InsPDE and InsPDE-Lite](docs/assets/inspde_workflow.png)
 
@@ -19,7 +19,7 @@ profiling and A2A docking input examples.
 |---|---|
 | [Adaptive sampling](adaptive_sampling/README.md) | Select frame IDs and weights from Full-ensemble RMSD/Rg measurements using density-adaptive partitioning. |
 | [GPCR cavity profiles](gpcr_hole_cavity/README.md) | Build constrained HOLE variants and calculate a 145-layer profile for a prepared frame. |
-| [Ensemble docking](ensemble_docking/README.md) | Static/ensemble A2A–CHEMBL78659 input examples for five methods and a Glide in-place scoring recipe. |
+| [Ensemble docking](ensemble_docking/README.md) | Static/ensemble IDH1 R132H–HMS101 input examples for five methods and a Glide in-place scoring recipe. |
 
 ## Installation
 
@@ -67,7 +67,7 @@ to IPDE00038001 Full frame 668 and its recorded topology.
 ### Ensemble docking
 
 See the [docking README](ensemble_docking/README.md) for five methods'
-static/ensemble A2A–CHEMBL78659 configurations and in-place scoring. This module
+static/ensemble IDH1 R132H–HMS101 configurations and in-place scoring. This module
 provides input examples only; it does not launch predictions.
 
 ## Tests and working files

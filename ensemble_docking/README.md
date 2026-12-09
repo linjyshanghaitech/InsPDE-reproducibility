@@ -1,49 +1,78 @@
-# A2A input configuration examples
+# IDH1 R132H docking input examples
 
-The shared example ligand is **CHEMBL78659**, shown in main Figure 5F. Its exact
-submitted SMILES and InChIKey are recorded in `provenance.json`. Each method has a
-`static/` and `ensemble/` example: 4EIY chain A versus A2A_WT_template_01. Each
-example represents slot 01 (seed 1, up to five candidates) of the 40-slot design.
-The static design uses seeds 1–40; the ensemble design uses seed 1 for each of
-40 templates. Glide uses 40 prepared ligand starting conformations instead of
-seeds. Both arms request up to 200 poses per compound and method; failed outputs
-are not replenished.
+The example is **HMS101**, the ligand in main Figure 5F (reference complex
+6Q6F, ligand HJQ). `provenance.json` records the submitted SMILES, charge,
+source hashes and sampling design. Each method has a `static/` example using
+3INM chain B and an `ensemble/` example using InsPDE template **MD_frame8844**
+from **IPDL00026884**. Both examples represent original batch 01, with seed
+2026103701.
 
-![Supplementary Figure S17: static and ensemble docking workflow](../docs/assets/ensemble_docking_figure_s17.png)
+![IDH1 R132H template selection, docking and pose analysis](../docs/assets/ensemble_docking_figure_s17.png)
 
-*Supplementary Figure S17: template selection, matched sampling budgets and
-pose analysis for A2A and IDH1. This module provides A2A input examples only.*
+*IDH1 R132H workflow adapted from Supplementary Figure S17. Panel B shows
+the production settings: up to 40 candidates per batch, then up to five
+representatives. The template reduction is retrospective and includes an
+outcome-informed tied-medoid substitution (Methods).*
 
-## Files and interpretation
+## Sampling design
 
-- `af3/*/input.json`: AlphaFold 3 input with placeholder paths;
-  `runtime.yaml` records launch options supplied separately from the JSON.
-- `boltz2/*/input.yaml`: Boltz-2 input with placeholder paths;
-  `runtime.yaml` records command-line options (not an additional Boltz input).
-- `physdock1/*/overrides.txt`: Hydra-style inference overrides, one per line.
-  Prepared CCD, system pickle, MSA and pocket features are required. The production
-  setup uses the `A2A_PhysDock_stereo_guard_v1_2` adaptation; these files do not supply
-  that adaptation or the prepared features.
-- `bioemu2/*/parameters.yaml`: a documented **parameter record for the InsPDE
-  template-guided adaptation**, not an executable stock BioEmu2 configuration.
-- `glide/*/dock.in`: the SP docking input; `grid.in` uses that receptor's recorded
-  input-template center. These are inference files, separate from subsequent scoring.
-- `scoring/inplace.in`: the common **in-place** scoring recipe. Supplied heavy-atom
-  coordinates are preserved.
-  `scoring/grid.in` requires the input-template center transferred by pocket CA
-  registration to the paired receptor. Do not center it on the predicted ligand.
+The current analysis retains 40 of the original 43 template–seed batches
+(original indices 27, 28 and 31 are excluded). Static repeats one receptor;
+InsPDE uses a different receptor in each batch. Both inputs use the same seed
+for each paired batch: `2026103700 + original batch index`.
 
-All `inputs/...`, `models/...` and `outputs/...` paths are placeholders relative
-to a user-chosen working directory. Prepare the sequence, common MSA, corresponding
-static/ensemble receptor templates, exact residue mapping and ligand features;
-replace placeholder paths before running. No receptor, MSA, trajectory, feature
-pickle, model weight, binary or predicted pose is bundled. Receptor coordinates
-cover 289 matched WT positions; the shared model query has 305 residues. AF3 index
-mappings and Boltz template settings follow the original inputs.
+| Stage | Configuration |
+|---|---|
+| AF3, Boltz2 and BioEmu2 | 40 requested candidates per batch. |
+| PhysDock1 | Up to 40 accepted candidates; five per round, with at most 100 rounds for its internal acceptance procedure. |
+| Glide SP | One prepared ligand starting conformer per batch; up to 40 output poses (`POSTDOCK_NPOSE 40`). |
+| First selection | Native PhysDock distance-profile KMeans5 selects up to five representatives per batch, before score/PoseBusters filtering. |
+| Retained pool | Up to 200 representatives per ligand, method and input across 40 batches. |
+| Activity analysis | Eligible representatives undergo separate PAL-profile K-means fits for each input, with up to ten clusters; the five best cluster-winner GlideScores are averaged. |
 
-For scoring, use the input receptor for Glide poses and the paired predicted
-receptor for AI poses, restricted to the common receptor atom set. Prepare
-protonation/hydrogens at pH 7.4 while retaining supplied heavy-atom positions.
+These are input examples, not an inference or analysis launcher. They do not
+bundle the project-specific adapters or execute the clustering stages.
 
-Install external tools under their own terms. Tests check configuration
-consistency without launching external inference or scoring.
+## Configuration files
+
+- `af3/*/input.json`: native AF3 inputs with the original sequence, ligand,
+  seed and template-index mappings; `runtime.yaml` records separate launch options.
+- `boltz2/*/input.yaml`: native Boltz2 inputs with enforced templates
+  (`force: true`, threshold 2 Å); `runtime.yaml` records command-line options.
+- `physdock1/*/overrides.txt`: inference overrides for the project adapter.
+  Pass the corresponding `pocket.json` as its first positional argument.
+  The adapter derives the pocket mask from the recorded residue indices;
+  a 10 Å sphere around the transferred reference-ligand centre defines that mask.
+  Prepared system, CCD and MSA features remain required.
+- `bioemu2/*/parameters.yaml`: parameter records for the InsPDE template-guided
+  adaptation, rather than stock BioEmu2 CLI inputs. `template_mapping.json`
+  supplies its 356-position reference mask; CB coordinates (CA for glycine)
+  come from the corresponding receptor template.
+- `glide/*/grid.in` and `dock.in`: original SP search settings with relative
+  file paths. Inference grids use the recorded reference-pocket centres,
+  a 10 Å inner box and a 20.25 Å outer box.
+- `scoring/grid.in` and `inplace.in`: subsequent AI-pose scoring settings.
+
+Replace `inputs/...`, `models/...` and `outputs/...` placeholders relative to
+your working directory. The 407-residue query covers native IDH1 positions
+4–410. AF3/Boltz2 templates retain the original 2,764 observed heavy atoms;
+PhysDock1/Glide inputs use 3,225 heavy atoms. Preserve the model-specific
+template preparation and mappings. HMS101 has no cofactor in these inputs.
+Receptor coordinates, MSA files, prepared features, model weights and predicted
+poses are not bundled; external programs require separate installation.
+
+## In-place scoring
+
+Glide-generated poses retain their native SP scores. AI poses use their paired
+predicted receptors; PhysDock1 uses the existing paired relaxed coordinates.
+Preparation assigns protein protonation at pH 7.4 and optimizes hydrogens while
+preserving the supplied heavy-atom positions and ligand chemical state.
+
+The IDH1 scoring grid is centred on the predicted target ligand's heavy-atom
+centroid, with 10 Å and 30 Å inner and outer boxes. This differs from the
+reference-centred inference grid. `DOCKING_METHOD inplace`, `POSTDOCK False`
+and `POSTDOCKLIGMIN False` preserve the analyzed pose during scoring.
+This step does not redock or optimize heavy atoms.
+
+Offline tests check configuration consistency without launching predictions
+or scoring.

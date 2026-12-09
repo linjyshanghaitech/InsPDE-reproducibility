@@ -1,10 +1,13 @@
-GRIDFILE inputs/grids/ensemble_01.zip
-LIGANDFILE inputs/ligands/CHEMBL78659_conformer_01.sdf
+GRIDFILE inputs/grids/MD_frame8844.zip
+LIGANDFILE inputs/ligands/HMS_101_conformer_r01_prepared.sdf
 DOCKING_METHOD confgen
 PRECISION SP
 CANONICALIZE False
-POSES_PER_LIG 5
+POSES_PER_LIG 40
+MAXKEEP 5000
+MAXREF 400
 POSTDOCK True
-POSTDOCK_NPOSE 5
+POSTDOCK_NPOSE 40
+POSE_RMSD 0.5
 POSE_OUTTYPE ligandlib_sd
 WRITE_CSV True

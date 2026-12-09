@@ -1,5 +1,4 @@
-FORCEFIELD OPLS_2005
-GRID_CENTER <aligned_input_template_center_x>,<aligned_input_template_center_y>,<aligned_input_template_center_z>
+GRID_CENTER <predicted_target_heavy_atom_centroid_x>,<predicted_target_heavy_atom_centroid_y>,<predicted_target_heavy_atom_centroid_z>
 GRIDFILE inputs/grids/paired_receptor_grid.zip
 INNERBOX 10,10,10
 OUTERBOX 30,30,30

@@ -1,7 +1,6 @@
 run_data_pipeline: false
 num_recycles: 10
-num_diffusion_samples: 5
+num_diffusion_samples: 40
 flash_attention_implementation: xla
-max_template_date: '2026-11-19'
 model_dir: models/alphafold3
 output_dir: outputs/af3/static

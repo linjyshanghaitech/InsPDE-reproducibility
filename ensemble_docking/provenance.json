@@ -1,13 +1,26 @@
 {
-  "compound_id": "CHEMBL78659",
-  "inchi_key": "GSMWUWXMHHXWOW-INIZCTEOSA-N",
-  "smiles": "Cc1[nH]c2nc(-c3ccccc3)nc(N[C@H](CO)CC(C)C)c2c1C",
+  "target": "IDH1 R132H",
+  "compound_id": "HMS_101",
+  "compound_name": "HMS101",
+  "ligand_ccd": "HJQ",
+  "ligand_reference_pdb": "6Q6F",
+  "smiles": "CN1CC[N@@H+](C)C[C@H]1CC[N@@H+]1CC[C@H](c2ccc(F)cc2)C1",
+  "expected_formal_charge": 2,
+  "ligand_heavy_atoms": 22,
   "figure": "main Figure 5F",
-  "examples": "slot 01, five requested samples per method and condition",
-  "static_receptor": "4EIY_A_static",
-  "ensemble_receptor": "A2A_WT_template_01",
+  "insPDE_lite_id": "IPDL00026884",
+  "examples": "Original batch 01; one Static and one InsPDE input per method.",
+  "example_seed": 2026103701,
+  "static_receptor": "3INM_B",
+  "ensemble_receptor": "MD_frame8844",
+  "query_residues": 407,
+  "af3_boltz_template_heavy_atoms": 2764,
+  "physdock_glide_template_heavy_atoms": 3225,
+  "common_complete_backbone_positions": 356,
+  "cofactor_in_HMS101_example": false,
   "full_design": {
-    "static_seeds": [
+    "original_batches": 43,
+    "retained_original_batches": [
       1,
       2,
       3,
@@ -34,11 +47,8 @@
       24,
       25,
       26,
-      27,
-      28,
       29,
       30,
-      31,
       32,
       33,
       34,
@@ -47,39 +57,114 @@
       37,
       38,
       39,
-      40
+      40,
+      41,
+      42,
+      43
     ],
+    "excluded_original_batches": [
+      27,
+      28,
+      31
+    ],
+    "static_receptor": "3INM_B",
     "ensemble_templates": 40,
-    "ensemble_seed": 1,
-    "samples_per_call": 5,
-    "glide_starting_conformations": 40,
-    "requested_per_method_per_condition": 200,
-    "failed_outputs_replenished": false
+    "seed_policy": "Static and InsPDE use the same seed 2026103700 + original batch index.",
+    "raw_outputs_requested_per_AI_batch": 40,
+    "glide_pose_cap_per_batch": 40,
+    "representatives_per_batch_at_most": 5,
+    "retained_representative_slots_per_compound_per_arm": 200,
+    "final_clusters_per_input_at_most": 10,
+    "activity_cluster_winners_at_most": 5,
+    "template_selection": "Retrospective 43-to-40 reduction with an outcome-informed tied-medoid substitution; see manuscript Methods."
+  },
+  "parameter_sources": {
+    "af3_boltz_runner": "IDH1_R132H_crystal1_vs_InsPDE43_single_seed40_20261027/scripts/run_full_queue.py",
+    "physdock_runner": "IDH1_R132H_physdock_center10_20261028/scripts/run_physdock_targetonly_full.py",
+    "bioemu2_protocol": "IDH1_R132H_BioEmu2_crystal1_vs_InsPDE43_seed40_20261028/protocol.json"
   },
   "inputs": [
     {
       "release": "ensemble_docking/af3/static/input.json",
-      "archive_member": "model_inputs/af3/all50_af3_CHEMBL78659_static_s01/input.json",
-      "source_sha256": "cfdf80b44cee3762c1418de14d45c401c8bdb2eb942c8ee80351dc2120fcb81f",
-      "adaptation": "Only input path values replaced; model fields unchanged"
-    },
-    {
-      "release": "ensemble_docking/af3/ensemble/input.json",
-      "archive_member": "model_inputs/af3/all50_af3_CHEMBL78659_ensemble_s01/input.json",
-      "source_sha256": "da0f10fc2bfe5c44fcf67e3265f563cf17a2a7d6f08f5cb317111534b8bf77e7",
-      "adaptation": "Only input path values replaced; model fields unchanged"
+      "source_group": "IDH1_R132H_crystal1_vs_InsPDE43_single_seed40_20261027",
+      "source_member": "inputs/af3__HMS_101__crystal__r01__s2026103701.json",
+      "source_sha256": "1974eb560c3f1cd2f176f57020408162e8954f312446f720dc79b463fc4cd8a2",
+      "adaptation": "Input path values replaced with relative placeholders; model fields unchanged."
     },
     {
       "release": "ensemble_docking/boltz2/static/input.yaml",
-      "archive_member": "model_inputs/boltz2/all50_boltz2_CHEMBL78659_static_s01/input.yaml",
-      "source_sha256": "feb392eaf71c046157ecaeba3fb50234c668ab68ca8d51b13dab88233a718f49",
-      "adaptation": "Only input path values replaced; model fields unchanged"
+      "source_group": "IDH1_R132H_crystal1_vs_InsPDE43_single_seed40_20261027",
+      "source_member": "inputs/boltz2__HMS_101__crystal__r01__s2026103701.yaml",
+      "source_sha256": "c241e8cef557c0bc10ced746ec27089d46f545ff3ae94c07d2e754e71c6a7c60",
+      "adaptation": "Input path values replaced with relative placeholders; model fields unchanged."
+    },
+    {
+      "release": "ensemble_docking/physdock1/static/pocket.json",
+      "source_group": "IDH1_R132H_physdock_center10_20261028",
+      "source_member": "physdock_targetonly_full/inputs/HMS_101/3INM_B/pocket.json",
+      "source_sha256": "eb134beb5d85ad45d9c5224a40cf7a2acf063eb6856f6e5327e1de502d70b24a",
+      "adaptation": "Operational pocket-mask fields retained; diagnostic transforms omitted."
+    },
+    {
+      "release": "ensemble_docking/glide/static/grid.in",
+      "source_group": "IDH1_classical_2322_20261029",
+      "source_member": "runs/glide_sp__HMS_101__crystal__r01/grid.in",
+      "source_sha256": "ee69c65fee38fbeae712c2b735fdd39a855197fb31e15aed7c21762137aa5fe9",
+      "adaptation": "File path values replaced with relative placeholders; search parameters unchanged."
+    },
+    {
+      "release": "ensemble_docking/glide/static/dock.in",
+      "source_group": "IDH1_classical_2322_20261029",
+      "source_member": "runs/glide_sp__HMS_101__crystal__r01/dock.in",
+      "source_sha256": "f30f9bc03ed47f2b224a9846fab3a676ac268e7ffef9a9bce7a4c824ea5336f1",
+      "adaptation": "File path values replaced with relative placeholders; search parameters unchanged."
+    },
+    {
+      "release": "ensemble_docking/af3/ensemble/input.json",
+      "source_group": "IDH1_R132H_crystal1_vs_InsPDE43_single_seed40_20261027",
+      "source_member": "inputs/af3__HMS_101__InsPDE__r01__s2026103701.json",
+      "source_sha256": "2ae82507b477e19ed65bb17909f522f4b1108c6d4d0bed3a6be3ee3a2ed95d38",
+      "adaptation": "Input path values replaced with relative placeholders; model fields unchanged."
     },
     {
       "release": "ensemble_docking/boltz2/ensemble/input.yaml",
-      "archive_member": "model_inputs/boltz2/all50_boltz2_CHEMBL78659_ensemble_s01/input.yaml",
-      "source_sha256": "5b46389d343b34ecbd648534d14178b2e2352369ca6f1dd86d52465c6d3517a7",
-      "adaptation": "Only input path values replaced; model fields unchanged"
+      "source_group": "IDH1_R132H_crystal1_vs_InsPDE43_single_seed40_20261027",
+      "source_member": "inputs/boltz2__HMS_101__InsPDE__r01__s2026103701.yaml",
+      "source_sha256": "b145e10d7fe21747d3158660608712c8ae5f2586b4bfc95deef8ace360a081f4",
+      "adaptation": "Input path values replaced with relative placeholders; model fields unchanged."
+    },
+    {
+      "release": "ensemble_docking/physdock1/ensemble/pocket.json",
+      "source_group": "IDH1_R132H_physdock_center10_20261028",
+      "source_member": "physdock_targetonly_full/inputs/HMS_101/MD_frame8844/pocket.json",
+      "source_sha256": "48de83e6b129a911e235ac28cebbd684f1cf0599d30a282d82be5bde7362078e",
+      "adaptation": "Operational pocket-mask fields retained; diagnostic transforms omitted."
+    },
+    {
+      "release": "ensemble_docking/glide/ensemble/grid.in",
+      "source_group": "IDH1_classical_2322_20261029",
+      "source_member": "runs/glide_sp__HMS_101__InsPDE__r01/grid.in",
+      "source_sha256": "22ef8556b3506ee4b2ef3021e36849c300c85a2527f72cd3d87f5340fe9df263",
+      "adaptation": "File path values replaced with relative placeholders; search parameters unchanged."
+    },
+    {
+      "release": "ensemble_docking/glide/ensemble/dock.in",
+      "source_group": "IDH1_classical_2322_20261029",
+      "source_member": "runs/glide_sp__HMS_101__InsPDE__r01/dock.in",
+      "source_sha256": "f30f9bc03ed47f2b224a9846fab3a676ac268e7ffef9a9bce7a4c824ea5336f1",
+      "adaptation": "File path values replaced with relative placeholders; search parameters unchanged."
     }
-  ]
+  ],
+  "workflow": {
+    "source": "SI_noA2A_S17B_single_ligand_20261209.pdf",
+    "source_sha256": "1e50395c7dab8bbda568b223fc67a9fa50b52257211cb216f8bc20f3ccd0a52a",
+    "source_page": 18,
+    "crop_pt": [
+      32.0,
+      54.0,
+      557.0,
+      577.0
+    ],
+    "adaptation": "Legend omitted; panel B labels reflect up to 40 candidates and up to five KMeans5 representatives per batch, with paired seeds."
+  }
 }

@@ -1,0 +1,11 @@
+method,condition,batches,raw_min,raw_max,batches_over_five,selected_min,selected_max,selected_total
+Glide SP,Static,360,0,40,309,0,5,1628
+Glide SP,InsPDE,360,0,40,320,0,5,1700
+PhysDock,Static,360,40,40,360,5,5,1800
+PhysDock,InsPDE,360,40,40,360,5,5,1800
+Boltz2,Static,360,40,40,360,5,5,1800
+Boltz2,InsPDE,360,40,40,360,5,5,1800
+AF3,Static,360,40,40,360,5,5,1800
+AF3,InsPDE,360,40,40,360,5,5,1800
+BioEmu2,Static,360,40,40,360,5,5,1800
+BioEmu2,InsPDE,360,40,40,360,5,5,1800

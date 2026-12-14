@@ -3,12 +3,12 @@
 This module adds geometric constraints to HOLE's native layer-by-layer simulated
 annealing through C hooks and a Fortran patch.
 
-![Constrained HOLE cavity profiles and representative human A2A receptor structures](../docs/assets/gpcr_hole_cavity_figure4b.png)
+![Constrained HOLE cavity profiles and representative human A2A receptor structures](../docs/assets/gpcr_hole_cavity_figure_5b.png)
 
-*Main Figure 4B: receptor-balanced cavity-radius profiles for five human class A
+*Figure 5B. Receptor-balanced cavity-radius profiles for five human class A
 GPCR neighborhoods, with representative human A2A snapshots showing the selected
 HOLE-path radius envelopes. Heights are relative to BW6.44 Cα. Bands, strokes
-and shading show the 45–55%, 25–75% and 5–95% weighted percentile ranges.
+and shading show the 45th–55th, 25th–75th and 5th–95th weighted percentile ranges.
 The demo below covers single-frame core profiles, excluding terminal extensions
 and cohort analyses.*
 
@@ -33,8 +33,9 @@ Compiler runtime libraries must remain available.
 
 Manually download the **Full** topology and aligned trajectory for
 [IPDE00038001](https://intpdd.slst.shanghaitech.edu.cn/inspde/case/IPDE00038001).
-Use one-based Full frame **668**, the P3 representative. No structure or trajectory
-is bundled. `examples/IPDE00038001_frame668.json` supplies the seven-helix CA mapping
+Use one-based Full frame **668**, a separate single-frame example.
+Figure 5B illustrates P3 with IPDE00055542 frame 904. The example here tests
+the same profile calculation on a different frame. Download both files before running the example. `examples/IPDE00038001_frame668.json` supplies the seven-helix CA mapping
 and the frozen transform for that exact topology/frame. Verify the topology hash
 recorded in it. The stored transform represents a Kabsch fit of shared
 identity-matched TM1–TM5/TM7 CA atoms, excluding landmark positions, to the
@@ -82,6 +83,25 @@ radii. The runner reads high-precision `accepted_centers.txt`, without interpola
 smoothing or correction of radii. `provenance.json` records every candidate,
 validity checks, selected path and input/binary hashes; `runs/` retains native logs.
 If no complete valid path exists, it exits with an error and retains diagnostics.
+
+## Verify a profile
+
+Check the input and executable hashes, compare the CSV with the NPZ, and
+independently recompute all 145 radii from the distance between each probe
+center and the nearest heavy-atom van der Waals surface.
+
+```bash
+python -m gpcr_hole_cavity.verify_profile --prepared /path/to/new_prepared --build-dir /path/to/new_hole_build --profile /path/to/new_profile
+```
+
+## Reference run
+
+For the example above, the reference run completed 328 searches, found 318
+valid paths and selected central candidate 81. Radii span 1.19864–5.41304 Å.
+[Reference fingerprints](examples/IPDE00038001_frame668_run.json) identify
+the input files, executable builds and output CSV. Compiler and floating-point
+differences can affect candidate selection. Compare file hashes only for
+identical inputs and builds.
 
 ## HOLE attribution and citation
 

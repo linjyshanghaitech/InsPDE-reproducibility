@@ -1,16 +1,24 @@
 # Density-adaptive sampling
 
-![Supplementary Figure S5A: density-adaptive sampling workflow](../docs/assets/adaptive_sampling_figure_s5a.png)
+![Figure 2A. Density-adaptive sampling workflow](../docs/assets/adaptive_sampling_figure_2a.png)
 
-*Supplementary Figure S5A: density estimation, candidate partition trees, joint
+*Figure 2A. Density estimation, candidate partition trees, joint
 pruning and sample allocation, and weighted density reconstruction.*
 
 ![Full RMSD–Rg landscape and sampled-frame coverage](../docs/assets/adaptive_sampling_landscape.svg)
 
 *[IPDE00047065](https://intpdd.slst.shanghaitech.edu.cn/inspde/case/IPDE00047065):
 1,001 Full frames → 97 Sampled frames (90.3% fewer). These website SVG exports
-share axes and color scales. Both backgrounds show the Full-ensemble landscape;
-the right panel overlays sampled frames rather than re-estimating density.*
+share axes and color scales. Both backgrounds show the Full-ensemble landscape.
+The right panel overlays sampled frames.*
+
+Run the [bundled example](../README.md#run-the-sampling-example) to reproduce
+the budget in Figure 2A and Figure S5A. The two Full metric series come from
+IPDE00047065 (8E9X, chain A). The figure shows 86 core and 11 sparse draws.
+The diagram illustrates the design. The website SVG below it shows a saved
+draw, whose frame IDs can differ from a fresh run with the demo seed.
+
+## Other entries
 
 From the repository root, install `requirements.txt`, then run:
 
@@ -35,6 +43,8 @@ result = sample_metrics(rmsd, rg, case_id="IPDE00000613")
 # result['frame_ids']: ascending one-based Full IDs
 # result['weights']: normalized design weights, aligned with selected IDs
 ```
+
+## Design and outputs
 
 The complete pooled ensemble defines the dimensionless pseudo-energy
 `E_i = (log(p_max/p_i) - min(log(p_max/p))) / ptp(log(p_max/p))`.

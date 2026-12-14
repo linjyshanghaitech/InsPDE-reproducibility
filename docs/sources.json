@@ -1,0 +1,55 @@
+{
+  "manuscript": {
+    "main_revision": 333,
+    "supplement_revision": 90,
+    "render_library": "PyMuPDF 1.27.2.3"
+  },
+  "figures": {
+    "1": {
+      "source": "main_figure_1.pdf",
+      "source_sha256": "bf150d0d811e50956d249b7b13f05d8b920105d24570fad4d4304be32edee6c2",
+      "clip_pt": [
+        0.0,
+        0.0,
+        518.7401733398438,
+        300.5
+      ],
+      "scale": 3,
+      "path": "docs/assets/inspde_workflow.png",
+      "sha256": "fd8b2341585da9144b771d8501a319b998025b45831c111d5022da3514d67bcd"
+    },
+    "2A": {
+      "source": "main_figure_2_sampling_workflow_20261212.pdf",
+      "source_sha256": "d47203bc5b1185380ccb5599cd9deed4eddd2af2a8e5e7c69a496f9ce6a0e36d",
+      "clip_pt": [
+        0.0,
+        0.0,
+        518.7401733398438,
+        217.0
+      ],
+      "scale": 3,
+      "path": "docs/assets/adaptive_sampling_figure_2a.png",
+      "sha256": "843adcf02284b32bba814a0a651370d98fead4a07e8202bafaa5eaa4ecfaf882"
+    },
+    "5B": {
+      "source": "main_figure_5.pdf",
+      "source_sha256": "ec0feb9e32d3e756c72ad52770c225171bd7dc1aa9546c953d0cd6494108631b",
+      "clip_pt": [
+        0.0,
+        207.0,
+        510.2362060546875,
+        466.5
+      ],
+      "scale": 3,
+      "path": "docs/assets/gpcr_hole_cavity_figure_5b.png",
+      "sha256": "c95d5e93479cf104b40bbbdc0c9369511a01e0c2c078222607666d61efa5388d"
+    }
+  },
+  "analysis_sources": {
+    "all43_cluster_assignments.csv": "9d1370f6b744a5e1ea431d28264f94c578c054e456d4d59d53a5ba5673b5dfb1",
+    "all_batch_selection_audit.csv": "3a10be89492b696b02d3701c743ab3977f577d3dd62fe0248d0bbc478a63c659",
+    "Section5_PALonlyKMeans10_Top5_correlations_20261207.csv": "62641313e903849adb6a1ae3c68f1c86e4f69a0941222594b7dade8ad6cb61be",
+    "Section5_PALonlyKMeans10_Top5_paired_points_20261207.csv": "0eec084f9a46a1d59841601a06b5b9110ccaa4be95bfff77e42c5842916aa738",
+    "Section5_PALonlyKMeans10_Top5_winners_20261207.csv": "426d4a3b5b7ef731bc2a8ddd15d368737f839d99654934639d15d05d1ea28cec"
+  }
+}

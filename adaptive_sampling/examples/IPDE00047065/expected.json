@@ -1,0 +1,12 @@
+{
+  "case_id": "IPDE00047065",
+  "base_seed": 20261013,
+  "inputs_sha256": {
+    "rmsd": "fc243e8b3da7779217a15abc72365db781d09ffcf1ec0855fd3677dc2ea14bff",
+    "rg": "c3257411f9307a234327a790a28f66dd19aa01761c55bbd1e44991dd04850fcc"
+  },
+  "n_full": 1001,
+  "k": 97,
+  "strata": 95,
+  "exact_density_noise": 0.09930986597655525
+}

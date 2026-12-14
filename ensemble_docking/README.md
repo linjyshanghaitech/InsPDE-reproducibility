@@ -1,37 +1,93 @@
-# IDH1 R132H docking input examples
+# IDH1 R132H docking inputs and score checks
 
-The example is **HMS101**, the ligand in main Figure 5F (reference complex
-6Q6F, ligand HJQ). `provenance.json` records the submitted SMILES, charge,
-source hashes and sampling design. Each method has a `static/` example using
-3INM chain B and an `ensemble/` example using InsPDE template **MD_frame8844**
-from **IPDL00026884**. Both examples represent original batch 01, with seed
-2026103701.
+Figure 6F shows **HMS-101** (PDB 6Q6F, ligand HJQ). Each method has one
+`static/` and one `ensemble/` example from original batch 01. Static uses
+3INM chain B. InsPDE uses frame 8844 from
+[IPDL00026884](https://intpdd.slst.shanghaitech.edu.cn/inspde-lite/case/IPDL00026884).
+The paired AI seed is 2026103701. [provenance.json](provenance.json) records
+the doubly protonated ligand, template mapping and original source hashes.
+The filenames and configuration keys retain the run identifiers `HMS_101`
+and `physdock1`.
 
-![IDH1 R132H template selection, docking and pose analysis](../docs/assets/ensemble_docking_figure_s17.png)
+## Receptor templates (Figure 6B and Figure S18A)
 
-*IDH1 R132H workflow adapted from Supplementary Figure S17. Panel B shows
-the production settings: up to 40 candidates per batch, then up to five
-representatives. The template reduction is retrospective and includes an
-outcome-informed tied-medoid substitution (Methods).*
+Of 103 sampled conformations, 76 passed the pocket screen against all nine
+ground-truth (GT) references. Complete-linkage clustering yielded 43 medoids.
+The predictions used those 43 original batches. A retrospective K-means fit
+on aligned pocket-backbone coordinates grouped them into 40 clusters. PCA
+provides the visualization.
 
-## Sampling design
+[template_selection.csv](template_selection.csv) maps all 43 original batches
+to Lite frame IDs, clusters and selected templates. Three clusters had two
+geometrically tied medoids apiece. Of the eight possible combinations, the
+analysis used Boltz2 Top20 GT pose recovery to resolve one tie, retaining
+frame 9525 (batch 34) in place of frame 19858 (batch 28). This choice used
+pose outcomes. The activity correlations and ligand potencies did not enter
+the tie-break. The final Top5 recovery endpoint in Table S9 differs from
+the Top20 criterion used for the retrospective choice.
 
-The current analysis retains 40 of the original 43 template–seed batches
-(original indices 27, 28 and 31 are excluded). Static repeats one receptor;
-InsPDE uses a different receptor in each batch. Both inputs use the same seed
-for each paired batch: `2026103700 + original batch index`.
+Exclude batches 27, 28 and 31 in **both** conditions. Keep the original indices
+when computing AI seeds as `2026103700 + original batch index`. Static repeats
+one receptor. InsPDE uses a different template for each retained batch. The
+GT complexes supply reference pockets, transferred ligand centroids for
+Glide SP and PhysDock, and evaluation poses. They are excluded as templates.
 
-| Stage | Configuration |
+## Two selection stages (Figure S18B–C)
+
+```mermaid
+flowchart TD
+    A["40 paired batches per ligand and method in each condition"] --> B["Up to 40 raw candidates per batch"]
+    B --> C["Within-batch selection of up to 5 representatives"]
+    C --> D["Pool up to 200 representatives per condition"]
+    D --> E["PoseBusters checks and finite GlideScores"]
+    E --> F["Separate PAL profile clustering per condition, up to 10 clusters"]
+    F --> G["Lowest GlideScore per cluster"]
+    G --> H["Negative mean of up to 5 best cluster winners"]
+```
+
+| Method | Generation per batch |
 |---|---|
-| AF3, Boltz2 and BioEmu2 | 40 requested candidates per batch. |
-| PhysDock1 | Up to 40 accepted candidates; five per round, with at most 100 rounds for its internal acceptance procedure. |
-| Glide SP | One prepared ligand starting conformer per batch; up to 40 output poses (`POSTDOCK_NPOSE 40`). |
-| First selection | Native PhysDock distance-profile KMeans5 selects up to five representatives per batch, before score/PoseBusters filtering. |
-| Retained pool | Up to 200 representatives per ligand, method and input across 40 batches. |
-| Activity analysis | Eligible representatives undergo separate PAL-profile K-means fits for each input, with up to ten clusters; the five best cluster-winner GlideScores are averaged. |
+| AF3, Boltz2, BioEmu2 | Request 40 candidates. |
+| PhysDock | Accept up to 40 candidates in rounds of five, with at most 100 rounds. |
+| Glide SP | Start from one prepared conformer. Both `POSES_PER_LIG` and `POSTDOCK_NPOSE` are 40. |
 
-These are input examples, not an inference or analysis launcher. They do not
-bundle the project-specific adapters or execute the clustering stages.
+The first selection applies the PhysDock distance-profile KMeans5 procedure
+within each batch. [batch_summary.csv](batch_summary.csv) summarizes 3,600
+batches across nine ligands, two receptor conditions and five methods.
+Glide SP generated more than five candidates in 629 of 720 batches. In the
+SI revision described [here](../docs/traceability.md), the five-pose limit
+in Figure S18B applies to retained representatives. For the original search
+parameters see [Static](glide/static/dock.in) and [InsPDE](glide/ensemble/dock.in).
+
+For the second selection, eligible poses from both conditions supply common
+reference columns for pocket-aligned ligand (PAL) RMSD profiles. K-means
+fits are separate for each ligand, method and condition. Each occupied
+cluster contributes its lowest-GlideScore pose. Rank those winners by
+ascending GlideScore. Use the negative arithmetic mean of the first five
+GlideScores, or of all available winners when fewer than five remain.
+For Table S9 recovery, at least one selected pose must have a symmetry-corrected
+ligand heavy-atom RMSD below 2 Å to the GT after experimental 10 Å pocket
+backbone alignment.
+
+## Check Tables S6, S7 and S9
+
+Run from the repository root with a text-searchable copy of the supplement.
+This optional check reads the manuscript table layout directly.
+
+```bash
+python -m pip install -r ensemble_docking/requirements-pdf.txt
+python -m ensemble_docking.check_tables /path/to/SI.pdf
+```
+
+With uv, install the optional file using `uv pip install -r ensemble_docking/requirements-pdf.txt`.
+The check calculates pIC₅₀ as 9 − log₁₀(IC₅₀ in nM) from S6 and checks the
+rounded S9 activities. The S6 estimates and mixture proxy are used as listed.
+For each method and condition it uses the nine printed S9 scores to check
+Pearson and Spearman correlations in S7 to three decimals (Figure 6C and
+Figure S19). The calculation uses the full precision of the converted
+activities. PDF layout changes or rounding at a boundary may require manual
+review. This check starts from reported scores. It does not regenerate
+poses, fit clusters or rerun scoring.
 
 ## Configuration files
 
@@ -56,15 +112,15 @@ bundle the project-specific adapters or execute the clustering stages.
 Replace `inputs/...`, `models/...` and `outputs/...` placeholders relative to
 your working directory. The 407-residue query covers native IDH1 positions
 4–410. AF3/Boltz2 templates retain the original 2,764 observed heavy atoms;
-PhysDock1/Glide inputs use 3,225 heavy atoms. Preserve the model-specific
-template preparation and mappings. HMS101 has no cofactor in these inputs.
+PhysDock/Glide inputs use 3,225 heavy atoms. Preserve the model-specific
+template preparation and mappings. HMS-101 has no cofactor in these inputs.
 Receptor coordinates, MSA files, prepared features, model weights and predicted
 poses are not bundled; external programs require separate installation.
 
 ## In-place scoring
 
 Glide-generated poses retain their native SP scores. AI poses use their paired
-predicted receptors; PhysDock1 uses the existing paired relaxed coordinates.
+predicted receptors; PhysDock uses the existing paired relaxed coordinates.
 Preparation assigns protein protonation at pH 7.4 and optimizes hydrogens while
 preserving the supplied heavy-atom positions and ligand chemical state.
 

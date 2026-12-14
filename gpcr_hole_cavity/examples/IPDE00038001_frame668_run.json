@@ -1,0 +1,29 @@
+{
+  "entry_id": "IPDE00038001",
+  "frame_one_based": 668,
+  "topology_sha256": "f8261eaa85426b692ca48234595bfe2e03efb0b311042e4be98a72e2a3a44b4d",
+  "trajectory_sha256": "f2d4cff8c6c7a29b7aa1ed8173af7fd5deecd69f12d1e8f6c71e0ea3cd276d0c",
+  "mapping_sha256": "2f8951635ea8f6cc1d07aabc546b3f0b376864f57edc99c9eba36ac5e5352019",
+  "binary_sha256": {
+    "base": "d79fbe51978358f7e832591e0f922a83230b5ace8726211e2a5fd8dde145320b",
+    "central": "e706ab3405f1acd21de83b604b7e1d87df55fc5f32ecfc7c977ed2e81c3b0637",
+    "taper": "e2b49b4c505d91bf49e017e48b443986b9079a9c03e4d309d3bad0f75feb7419",
+    "guide": "6f566bdb38414d87f218ba48b733c19b87785807cef0e43c7601356a8a248c0e"
+  },
+  "runs": 328,
+  "valid_runs": 318,
+  "seed": 123456,
+  "selected": {
+    "index": 81,
+    "family": "central",
+    "returncode": 0,
+    "valid": true,
+    "reason": "accepted",
+    "min_clearance_A": 1.1986398899358837,
+    "min_envelope_margin_A": 5.06703322067018,
+    "min_segment_clearance_A": 1.198082521437827,
+    "max_lateral_step_A": 0.4050320729997162,
+    "score_A2": 69.8369324006556
+  },
+  "profile_csv_sha256": "b6e58fa0693d590660c063227de80008085158d0fba9d331b4f9a2ab42bc148e"
+}

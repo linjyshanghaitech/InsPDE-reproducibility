@@ -1,87 +1,70 @@
 # InsPDE
 
-[**InsPDE website**](https://intpdd.slst.shanghaitech.edu.cn/inspde/home)
+**InsPDE: a unified resource for comparative analysis of protein conformational ensembles from experiments and simulations**
 
-InsPDE: A unified, analysis-ready resource for protein conformational dynamics across
-experimental and simulation datasets [Manuscript submitted for publication].
-ShanghaiTech University.
+[InsPDE website](https://intpdd.slst.shanghaitech.edu.cn/inspde/home) · [Manuscript crosswalk and provenance](docs/traceability.md) · [Source fingerprints](docs/sources.json)
 
-This repository provides InsPDE adaptive sampling, constrained HOLE cavity
-profiling and IDH1 R132H docking input examples.
+Run the sampling example offline, calculate a constrained HOLE profile for a
+single frame, or inspect the IDH1 R132H docking inputs. The optional table
+check recalculates the score–activity correlations from the supplement.
 
-![Construction workflow of InsPDE and InsPDE-Lite](docs/assets/inspde_workflow.png)
+![Figure 1. Construction of InsPDE and InsPDE-Lite](docs/assets/inspde_workflow.png)
 
-*Main Figure 1: construction workflow of InsPDE and InsPDE-Lite.*
+*Figure 1. The 172.03 ms total counts retained MD time separately for each chain.*
 
-## Modules
-
-| Module | Contents |
-|---|---|
-| [Adaptive sampling](adaptive_sampling/README.md) | Select frame IDs and weights from Full-ensemble RMSD/Rg measurements using density-adaptive partitioning. |
-| [GPCR cavity profiles](gpcr_hole_cavity/README.md) | Build constrained HOLE variants and calculate a 145-layer profile for a prepared frame. |
-| [Ensemble docking](ensemble_docking/README.md) | Static/ensemble IDH1 R132H–HMS101 input examples for five methods and a Glide in-place scoring recipe. |
+| Module | Manuscript | What you can check |
+|---|---|---|
+| [Adaptive sampling](adaptive_sampling/README.md) | Figure 2A, Figures S5–S6, Note 2 | Run the 1,001-frame example and inspect the selected frame IDs, weights and expected density error. |
+| [GPCR cavity profiles](gpcr_hole_cavity/README.md) | Figure 5B, HOLE Methods | Build four constrained HOLE variants and compute a 145-layer profile for a prepared frame. |
+| [IDH1 docking](ensemble_docking/README.md) | Figure 6, Figures S18–S20, Tables S6–S9 | Inspect paired batch 01 for five methods, trace the template choices and check Table S7 against Tables S6 and S9. |
 
 ## Installation
 
-Run commands from the repository root. The tested environment uses Python
-3.10.12 on Linux x86_64:
+Use Python 3.10 on Linux x86_64 (tested with 3.10.12). From the repository root:
 
 ```bash
-python3 -m venv .venv
+python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-If Python lacks venv/ensurepip and `uv` is already installed:
+Alternatively, with `uv` installed:
 
 ```bash
-uv venv --python python3 .venv
+uv venv --python 3.10 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 source .venv/bin/activate
 ```
 
-`requirements.txt` pins direct Python dependencies. HOLE additionally requires
-its pinned source and native build tools; docking programs, weights and features
-require separate installation. See each module README for details.
+[requirements.txt](requirements.txt) pins direct Python dependencies. The
+pinned versions do not support Python 3.14. HOLE also requires native tools
+and a specific HOLE2 source revision. The PDF check has one optional dependency.
 
-## Quick start
-
-### Adaptive sampling
-
-Download Full RMSD/Rg JSON from the InsPDE website, then run:
+## Run the sampling example
 
 ```bash
-python -m adaptive_sampling --rmsd data_local/rmsd_all.json \
-  --rg data_local/rg_all.json --case-id IPDE00000613 --out outputs/sampling
+demo=adaptive_sampling/examples/IPDE00047065
+python -m adaptive_sampling --rmsd "$demo/rmsd_all.json" \
+  --rg "$demo/rg_all.json" --case-id IPDE00047065 --out outputs/sampling
 ```
 
-See the [sampling README](adaptive_sampling/README.md) for input formats,
-outputs and the Python API.
+Expect **97 frames in 95 strata** and **9.931%** expected relative RMS density
+error. Inspect `outputs/sampling/frames.csv` and compare `provenance.json` with
+[expected.json](adaptive_sampling/examples/IPDE00047065/expected.json).
+Use a new or empty output directory for each run.
 
-### GPCR cavity profiles
-
-Follow the [HOLE README](gpcr_hole_cavity/README.md) to build HOLE2, prepare a
-frame and calculate its 145-layer core profile. The example mapping applies only
-to IPDE00038001 Full frame 668 and its recorded topology.
-
-### Ensemble docking
-
-See the [docking README](ensemble_docking/README.md) for five methods'
-static/ensemble IDH1 R132H–HMS101 configurations and in-place scoring. This module
-provides input examples only; it does not launch predictions.
-
-## Tests and working files
+## Validate the checkout
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The eight offline tests cover sampling invariants, invalid inputs, cavity
-geometry and configuration consistency. They do not launch HOLE, Glide or AI
-models.
-
-Use new or empty output/build directories. Research inputs, external software,
-model weights and local validation records are not bundled.
+The offline tests cover sampling, cavity geometry, docking inputs, selection
+records and score calculations. They do not launch HOLE, Glide or AI models.
+The [HOLE example](gpcr_hole_cavity/README.md) requires a separate structure
+and trajectory download. The [docking examples](ensemble_docking/README.md)
+provide configurations and audit data. Running the predictions requires
+external software, weights, features and project-specific adapters.
 
 ## License and attribution
 

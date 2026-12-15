@@ -9,7 +9,7 @@ the doubly protonated ligand, template mapping and original source hashes.
 The filenames and configuration keys retain the run identifiers `HMS_101`
 and `physdock1`.
 
-## Receptor templates (Figure 6B and Figure S18A)
+## Receptor templates (Figure 6B and Figure S15A)
 
 Of 103 sampled conformations, 76 passed the pocket screen against all nine
 ground-truth (GT) references. Complete-linkage clustering yielded 43 medoids.
@@ -23,7 +23,7 @@ geometrically tied medoids apiece. Of the eight possible combinations, the
 analysis used Boltz2 Top20 GT pose recovery to resolve one tie, retaining
 frame 9525 (batch 34) in place of frame 19858 (batch 28). This choice used
 pose outcomes. The activity correlations and ligand potencies did not enter
-the tie-break. The final Top5 recovery endpoint in Table S9 differs from
+the tie-break. The final recovery endpoint in Table S9 differs from
 the Top20 criterion used for the retrospective choice.
 
 Exclude batches 27, 28 and 31 in **both** conditions. Keep the original indices
@@ -32,17 +32,18 @@ one receptor. InsPDE uses a different template for each retained batch. The
 GT complexes supply reference pockets, transferred ligand centroids for
 Glide SP and PhysDock, and evaluation poses. They are excluded as templates.
 
-## Two selection stages (Figure S18B–C)
+## Two selection stages (Figure S15B–C)
 
 ```mermaid
 flowchart TD
     A["40 paired batches per ligand and method in each condition"] --> B["Up to 40 raw candidates per batch"]
     B --> C["Within-batch selection of up to 5 representatives"]
     C --> D["Pool up to 200 representatives per condition"]
-    D --> E["PoseBusters checks and finite GlideScores"]
-    E --> F["Separate PAL profile clustering per condition, up to 10 clusters"]
+    D --> E["PoseBusters pass, finite GlideScore and Pocket8"]
+    E --> F["PAL profile clustering per condition, K = 5 or singleton clusters"]
     F --> G["Lowest GlideScore per cluster"]
-    G --> H["Negative mean of up to 5 best cluster winners"]
+    G --> H["Largest cluster, lower GlideScore breaks ties"]
+    H --> I["Negative GlideScore of one selected pose"]
 ```
 
 | Method | Generation per batch |
@@ -55,39 +56,88 @@ The first selection applies the PhysDock distance-profile KMeans5 procedure
 within each batch. [batch_summary.csv](batch_summary.csv) summarizes 3,600
 batches across nine ligands, two receptor conditions and five methods.
 Glide SP generated more than five candidates in 629 of 720 batches.
-Figure S18B summarizes the [retained counts](../docs/traceability.md#reading-the-docking-counts)
+Figure S15B summarizes the [retained counts](../docs/traceability.md#reading-the-docking-counts)
 before quality filtering. See the [Static](glide/static/dock.in) and
 [InsPDE](glide/ensemble/dock.in) inputs for the original search parameters.
 
-For the second selection, eligible poses from both conditions supply common
-reference columns for pocket-aligned ligand (PAL) RMSD profiles. K-means
-fits are separate for each ligand, method and condition. Each occupied
-cluster contributes its lowest-GlideScore pose. Rank those winners by
-ascending GlideScore. Use the negative arithmetic mean of the first five
-GlideScores, or of all available winners when fewer than five remain.
-For Table S9 recovery, at least one selected pose must have a symmetry-corrected
-ligand heavy-atom RMSD below 2 Å to the GT after experimental 10 Å pocket
-backbone alignment.
+## Pocket8 and residue numbering
 
-## Check Tables S6, S7 and S9
+[The residue map](pocket_residues.csv) lists 15, 33 and 17 positions in
+regions A, B and C. The one-based 407-residue InsPDE sequence starts at
+3INM residue 4. Add three exactly once to obtain the 3INM chain B number.
+For example, sequence Arg106 corresponds to 3INM Arg109. Match residues by
+sequence when the input uses another numbering convention.
 
-Run from the repository root with a text-searchable copy of the supplement.
-This optional check reads the manuscript table layout directly.
+For each PoseBusters-valid pose with a finite score, align the predicted receptor to each
+ground-truth receptor in the assigned region using corresponding N, CA, C
+and O atoms. For each predicted ligand heavy atom, find its nearest pocket
+protein heavy atom over all those alignments. Different atoms can use
+different references. The maximum of these minima must be at most 8 Å.
+The test includes backbone and side-chain heavy atoms and excludes GT ligand
+atoms. The GT controls in [ligands.csv](ligands.csv) reach 7.062 Å for
+Zheng compound 3 and 6.795 Å for IDH146. Eight is the smallest whole-Å
+cutoff retaining all nine controls.
+
+[regional_atoms and pocket_distance](pocket8.py) accept heavy-atom coordinates
+in Å. Pass residue dictionaries keyed by position and then atom name, and
+use the same regional order for every receptor. For example:
+
+```python
+from ensemble_docking.pocket8 import regional_atoms, pocket_distance
+
+backbone, _ = regional_atoms(predicted_residues, region, "InsPDE")
+refs = [regional_atoms(gt, region, "InsPDE") for gt in aligned_numbering_gt_residues]
+distance = pocket_distance(predicted_ligand_xyz, backbone, refs)
+```
+
+## Scoring and recovery (Figures 6C–F and S15C–S19)
+
+Start with 10,517 PoseBusters-valid, finite-score poses from the retained
+batches. Pocket8 leaves 6,704. For each method and ligand, pool the eligible
+Static and InsPDE poses as reference columns of the pairwise pocket-aligned
+ligand (PAL) RMSD matrix. Divide by the archived ligand scale times the
+square root of the pooled count. Fit rows separately by condition with
+K-means (K = 5, Lloyd, 50 starts, seed 0). With at most five poses, each
+forms a singleton. The 2D PCA projections are for display only.
+
+Each cluster contributes its lowest-GlideScore pose. Choose the largest
+cluster, breaking size ties by lower GlideScore, then by pose ID.
+The selected pose supplies both the score and the reference for diversity
+calculations. Table S9 reports its **negative GlideScore**. Recovery is a
+separate endpoint. Any representative with a symmetry-corrected ligand
+heavy-atom RMSD below 2 Å after experimental 10 Å pocket backbone alignment
+counts as a hit. With no eligible pose both outcomes are NA.
+
+## Reproduce Table S7 and check Tables S6 and S9
+
+Run from the repository root. The first command uses only the bundled
+[403 representatives](representatives.csv) and [activities](ligands.csv).
+The optional PDF command also checks the printed tables.
 
 ```bash
+python -m ensemble_docking.check_tables
 python -m pip install -r ensemble_docking/requirements-pdf.txt
 python -m ensemble_docking.check_tables /path/to/SI.pdf
 ```
 
-With uv, install the optional file using `uv pip install -r ensemble_docking/requirements-pdf.txt`.
-The check calculates pIC₅₀ as 9 − log₁₀(IC₅₀ in nM) from S6 and checks the
-rounded S9 activities. The S6 estimates and mixture proxy are used as listed.
-For each method and condition it uses the nine printed S9 scores to check
-Pearson and Spearman correlations in S7 to three decimals (Figure 6C and
-Figure S19). The calculation uses the full precision of the converted
-activities. PDF layout changes or rounding at a boundary may require manual
-review. This check starts from reported scores. It does not regenerate
-poses, fit clusters or rerun scoring.
+The PDF check converts IC₅₀ in nM to pIC₅₀ using 9 − log₁₀(IC₅₀). It checks
+the reported counts, rounded scores, recovery and activities against the
+unrounded data and calculates Pearson and Spearman coefficients at full
+precision. Each method and condition includes all ligands with a selected
+pose. Of 90 combinations, 86 contribute scores.
+
+| Method | Static n | InsPDE n | Pearson Static | Pearson InsPDE |
+|---|---:|---:|---:|---:|
+| Glide SP | 9 | 9 | −0.571 | 0.752 |
+| PhysDock | 8 | 9 | 0.520 | 0.749 |
+| Boltz2 | 8 | 9 | 0.667 | 0.692 |
+| AF3 | 9 | 9 | 0.345 | 0.543 |
+| BioEmu2 | 8 | 8 | 0.596 | 0.699 |
+
+The Static sets exclude McCoy compound 4 for PhysDock and HMS-101 for
+Boltz2. BioEmu2 excludes HMS-101 in both conditions. Interpret differences
+descriptively. See [the export audit](../docs/traceability.md#verify-archived-docking-exports)
+to rerun the second clustering stage from external matrices.
 
 ## Configuration files
 

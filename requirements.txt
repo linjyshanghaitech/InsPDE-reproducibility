@@ -6,3 +6,5 @@ scipy==1.15.3
 numba==0.61.0
 PyYAML==6.0.2
 mdtraj==1.10.3
+scikit-learn==1.5.2
+threadpoolctl==3.8.0

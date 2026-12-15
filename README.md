@@ -5,8 +5,8 @@
 [InsPDE website](https://intpdd.slst.shanghaitech.edu.cn/inspde/home) · [Manuscript crosswalk and provenance](docs/traceability.md) · [Source fingerprints](docs/sources.json)
 
 Run the sampling example offline, calculate a constrained HOLE profile for a
-single frame, or inspect the IDH1 R132H docking inputs. The optional table
-check recalculates the score–activity correlations from the supplement.
+single frame, or inspect the IDH1 R132H docking inputs. Run `python -m ensemble_docking.check_tables`
+to reproduce the correlations from the bundled full-precision representatives.
 
 ![Figure 1. Construction of InsPDE and InsPDE-Lite](docs/assets/inspde_workflow.png)
 
@@ -16,7 +16,7 @@ check recalculates the score–activity correlations from the supplement.
 |---|---|---|
 | [Adaptive sampling](adaptive_sampling/README.md) | Figure 2A, Figures S5–S6, Note 2 | Run the 1,001-frame example and inspect the selected frame IDs, weights and expected density error. |
 | [GPCR cavity profiles](gpcr_hole_cavity/README.md) | Figure 5B, HOLE Methods | Build four constrained HOLE variants and compute a 145-layer profile for a prepared frame. |
-| [IDH1 docking](ensemble_docking/README.md) | Figure 6, Figures S18–S20, Tables S6–S9 | Inspect paired batch 01 for five methods, trace the template choices and check Table S7 against Tables S6 and S9. |
+| [IDH1 docking](ensemble_docking/README.md) | Figure 6, Figures S15–S19, Tables S6–S9 | Inspect paired batch 01 for five methods, trace the template choices and check Table S7 against Tables S6 and S9. |
 
 ## Installation
 

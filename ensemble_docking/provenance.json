@@ -77,7 +77,11 @@
     "final_clusters_per_input_at_most": 10,
     "activity_cluster_winners_at_most": 5,
     "template_selection": "K-means on 43 aligned medoids yielded 40 clusters. The retrospective tie-break in cluster 12 used Boltz2 Top20 GT pose recovery and retained frame 9525 (batch 34) over frame 19858 (batch 28).",
-    "activity_score": "Negative mean of the lowest min(5, occupied clusters) cluster-winner GlideScores per method, ligand and condition."
+    "activity_score": "Negative GlideScore of the lowest-GlideScore pose in the largest cluster. Size ties favor lower GlideScore.",
+    "eligibility": "PoseBusters pass, finite GlideScore and Pocket8 <= 8 angstroms against same-region GT protein atoms.",
+    "clustering": "Common PAL profile columns, separate per-condition k-means (K=5, random_state=0, n_init=50). Use singleton clusters for 1 to 5 poses.",
+    "recovery": "Any cluster representative below 2 angstroms PAL RMSD to the experimental pose.",
+    "residue_map": "ensemble_docking/pocket_residues.csv"
   },
   "parameter_sources": {
     "af3_boltz_runner": "IDH1_R132H_crystal1_vs_InsPDE43_single_seed40_20261027/scripts/run_full_queue.py",
@@ -167,7 +171,7 @@
     }
   ],
   "workflow": {
-    "figure": "Supplementary Figure S18",
+    "figure": "Supplementary Figure S15",
     "protocol": "ensemble_docking/README.md",
     "batch_summary": "ensemble_docking/batch_summary.csv",
     "template_selection": "ensemble_docking/template_selection.csv",

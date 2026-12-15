@@ -9,7 +9,9 @@ from collections import defaultdict
 from pathlib import Path
 
 from adaptive_sampling.workflow import read_metric, sample_metrics
-from ensemble_docking.check_tables import LIGANDS, METHODS, check, negative_mean, summarize
+from ensemble_docking.check_tables import LIGANDS, METHODS, check, correlations, summarize
+from ensemble_docking.pocket8 import (cluster, eligible, outcome, pocket_distance,
+                                      regional_atoms, table_rows)
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCK = ROOT / "ensemble_docking"
@@ -98,15 +100,63 @@ class TraceabilityTests(unittest.TestCase):
             self.assertIn("POSES_PER_LIG 40", dock)
             self.assertIn("POSTDOCK_NPOSE 40", dock)
 
+    def test_pocket8(self):
+        bb = [[0, 0, 0], [1, 0, 0], [0, 1, 0]]
+        rotated = [[7, 2, 1], [7, 3, 1], [6, 2, 1]]
+        refs = [(bb, [[0, 0, 0]]), (rotated, [[7, 22, 1]])]
+        # Each ligand atom can use a different reference after fitting.
+        self.assertAlmostEqual(pocket_distance([[0, 0, 0], [20, 0, 0]], bb, refs), 0)
+        self.assertAlmostEqual(pocket_distance([[0, 0, 0], [11, 0, 0]], bb, refs), 9)
+        for pb, score, distance, expected in [
+            ("True", -7, 8, True), ("False", -7, 7, False),
+            ("True", math.nan, 7, False), ("True", -7, 8.001, False)
+        ]:
+            self.assertEqual(eligible(dict(PB_valid=pb, GlideScore=score, Pocket8_A=distance)), expected)
+
+    def test_numbering(self):
+        rows = read_csv(DOCK / "pocket_residues.csv")
+        self.assertEqual([sum(r["region"] == k for r in rows) for k in "ABC"], [15, 33, 17])
+        for r in rows:
+            self.assertEqual(int(r["3INM_B"]), int(r["InsPDE"]) + 3)
+        self.assertIn(dict(region="B", InsPDE="106", **{"3INM_B": "109"}, residue="ARG"), rows)
+        coords = {i: {a: [i, 0, 0] for a in ["N", "CA", "C", "O", "CB", "H"]}
+                  for i in range(1, 411)}
+        for name, first in [("InsPDE", 106), ("3INM_B", 109)]:
+            bb, atoms = regional_atoms(coords, "B", name)
+            self.assertEqual(bb[0, 0], first)
+            self.assertEqual(len(atoms), 33 * 5)
+
     def test_cluster_scores(self):
-        self.assertEqual(negative_mean([-4]), 4)
-        self.assertEqual(negative_mean([-7, -2, -3]), 4)
-        self.assertEqual(negative_mean([-5, -1, -2, -4, -3, 20]), 3)
-        for invalid in ([], [math.nan], [0, math.inf]):
-            with self.assertRaises(ValueError):
-                negative_mean(invalid)
+        import numpy as np
+        rows = [dict(arm="static", key=str(i), PB_valid=True, GlideScore=-i, Pocket8_A=3)
+                for i in range(7)]
+        rows[-1]["Pocket8_A"] = 9
+        pal = np.abs(np.subtract.outer(np.arange(7), np.arange(7)))
+        self.assertEqual(len(set(cluster(rows, pal).values())), 5)
+        self.assertEqual(cluster(rows[:2], pal[:2, :2]), {"0": 1, "1": 2})
+        reps = [dict(key=str(i), size_n=n, GlideScore=score, PAL_RMSD_A=error)
+                for i, (n, score, error) in enumerate([
+                    (4, -3, 2), (4, -4, 3), (3, -8, 1), (2, -1, 5), (1, -2, 6)])]
+        self.assertEqual(outcome(reps), (14, 4, True))
+        self.assertEqual(outcome([]), (0, None, None))
+        self.assertEqual(outcome([dict(reps[0], size_n=1)]), (1, 3, False))
         with self.assertRaises(ValueError):
             summarize([1, 2], [4])
+
+    def test_current_tables(self):
+        rows = table_rows()
+        self.assertEqual(len(rows), 90)
+        self.assertEqual(sum(r[0] for r in rows.values()), 6704)
+        self.assertEqual(sum(r[0] > 0 for r in rows.values()), 86)
+        expected = [(9, 9, -.571, .752, -.600, .667), (8, 9, .520, .749, .595, .783),
+                    (8, 9, .667, .692, .595, .750), (9, 9, .345, .543, .417, .450),
+                    (8, 8, .596, .699, .548, .595)]
+        stats = correlations(rows)
+        for method, values in zip(METHODS, expected):
+            self.assertEqual(tuple(round(x, 3) for x in stats[method]), values)
+        meta = json.loads((ROOT / "docs/sources.json").read_text())
+        for f, checksum in meta["pocket8_tables"].items():
+            self.assertEqual(digest(DOCK / f), checksum)
 
     def test_table_reader(self):
         # Synthetic activities in nM give pIC50 = 9, 8, ..., 1.
@@ -119,9 +169,8 @@ class TraceabilityTests(unittest.TestCase):
                 if j == 0:
                     s9.append(f"{9-i}.00")
         for method in METHODS:
-            s7.append(f"{method} 1.000 -1.000 1.000 -1.000")
+            s7.append(f"{method} 9 9 1.000 -1.000 1.000 -1.000")
         a, b, c = (" ".join(parts) for parts in (s6, s7, s9))
-        self.assertEqual(len(check(a, b, c)), 5)
         records = {(m, ligand, arm): (1 if arm == "Static" else 5,
                                       9 - i if arm == "Static" else i + 1,
                                       False, 9 - i)
@@ -134,4 +183,10 @@ class TraceabilityTests(unittest.TestCase):
                       (a, b, c.replace("9.00 ", "8.00 ", 1)),
                       (a, b, c.replace("1/5", "0/5", 1))]:
             with self.assertRaises(ValueError):
-                check(*wrong)
+                check(*wrong, source_rows=records)
+        records["Glide SP", LIGANDS[0], "Static"] = (0, None, None, 9)
+        b = b.replace("Glide SP 9 9", "Glide SP 8 9")
+        c = c.replace("1/5 9.000 / 1.000 No/No", "0/5 NA / 1.000 NA/No", 1)
+        self.assertEqual(check(a, b, c, source_rows=records)["Glide SP"][:2], (8, 9))
+        with self.assertRaises(ValueError):
+            check(a, b, c.replace("NA /", "0.000 /", 1), source_rows=records)

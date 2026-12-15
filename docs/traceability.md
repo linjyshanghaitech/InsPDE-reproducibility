@@ -1,7 +1,7 @@
 # Manuscript crosswalk
 
 This checkout follows the figure and table numbering of the InsPDE manuscript
-(main revision 333, supplement revision 90). Record the exact checkout with
+(main revision 333, supplement revision 92). Record the exact checkout with
 `git rev-parse HEAD`. Use the commit ID when citing or comparing results.
 
 | Article location | Evidence in this checkout | Scope |
@@ -16,14 +16,13 @@ This checkout follows the figure and table numbering of the InsPDE manuscript
 
 ## Reading the docking counts
 
-The archived Glide inputs and the per-batch audit resolve a discrepancy
-in the manuscript snapshot. Figure S18B labels `POSTDOCK_NPOSE` as 5.
-The [Static](../ensemble_docking/glide/static/dock.in) and
-[InsPDE](../ensemble_docking/glide/ensemble/dock.in) files both specify 40.
-Five is the maximum **retained per batch after first-stage clustering**.
-The 200 poses mentioned in Results are therefore an upper bound on the
-retained pool (40 batches × 5) per method, ligand and condition. Eligible
-poses in Table S9 have additionally passed score and quality filters.
+Both [Static](../ensemble_docking/glide/static/dock.in) and
+[InsPDE](../ensemble_docking/glide/ensemble/dock.in) Glide SP inputs set
+`POSTDOCK_NPOSE` to 40. Figure S18B reports the representatives retained
+after selection within each batch. Across 40 batches per ligand and receptor
+condition, Glide SP retained up to five per batch (up to 200 total), and
+each AI method retained five per batch (200 total). Eligible poses in
+Table S9 have additionally passed score and quality filters.
 
 The selection and scoring steps below follow the analysis records.
 PCA displays the selected templates. K-means uses aligned pocket-backbone
@@ -42,6 +41,13 @@ SVG is a separate illustration inherited from commit
 [4b3ccad](https://github.com/linjyshanghaitech/InsPDE-reproducibility/tree/4b3ccadd74178df807207cc92f05db9b82a6f6ee).
 The archived workflow name in docking provenance identifies an earlier
 source file and retains its original numbering.
+
+The [supplement source history](sources.json) records the Figure S18 PDF
+for each revision of `SI.tex`. Revision 90 labeled the five-pose limit as
+`POSTDOCK_NPOSE`. Revision 91 corrected the label and the Glide SP totals.
+Revision 92 clarified the counts for all five methods in the caption.
+The Figure S5 layout has its own revision number because it is included
+from a separate TeX file.
 
 The full analysis exports are external. Their fingerprints allow an author
 or reader with a copy to identify the same inputs. To check a source file,

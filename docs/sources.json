@@ -1,8 +1,33 @@
 {
   "manuscript": {
     "main_revision": 333,
-    "supplement_revision": 90,
+    "supplement_revision": 92,
     "render_library": "PyMuPDF 1.27.2.3"
+  },
+  "supplement_sources": {
+    "S18": [
+      {
+        "supplement_revision": 90,
+        "source": "SI_figure_18_legend_rev_20261214.pdf",
+        "source_sha256": "d80704b9cc424c26aeaae0f8e5dd4cafc096f92c4718901eb1302eb3c8e7d7a9"
+      },
+      {
+        "supplement_revision": 91,
+        "source": "SI_figure_18_representatives_20261215.pdf",
+        "source_sha256": "6e14a50e1a52792bb7f8d82a9a9a8d30044b1ca18571c40d2993b2b56fc29e4c"
+      },
+      {
+        "supplement_revision": 92,
+        "source": "SI_figure_18_captionB_20261215.pdf",
+        "source_sha256": "8ee4a51aa6e4f6a53ac6a27d34686a34983e0288c2792100214ce048cf462226"
+      }
+    ],
+    "S5": {
+      "layout": "SI_figure_5_adaptive_sampling_worked_example_20261212.tex",
+      "layout_revision": 21,
+      "source": "SI_figure_5_adaptive_sampling_v4b_20261215.pdf",
+      "source_sha256": "15c6b6adc5a00333ef7443b381f168b097cd0affb33ade1e00c963f4db7ff89c"
+    }
   },
   "figures": {
     "1": {

@@ -54,10 +54,10 @@ flowchart TD
 The first selection applies the PhysDock distance-profile KMeans5 procedure
 within each batch. [batch_summary.csv](batch_summary.csv) summarizes 3,600
 batches across nine ligands, two receptor conditions and five methods.
-Glide SP generated more than five candidates in 629 of 720 batches. In the
-SI revision described [here](../docs/traceability.md), the five-pose limit
-in Figure S18B applies to retained representatives. For the original search
-parameters see [Static](glide/static/dock.in) and [InsPDE](glide/ensemble/dock.in).
+Glide SP generated more than five candidates in 629 of 720 batches.
+Figure S18B summarizes the [retained counts](../docs/traceability.md#reading-the-docking-counts)
+before quality filtering. See the [Static](glide/static/dock.in) and
+[InsPDE](glide/ensemble/dock.in) inputs for the original search parameters.
 
 For the second selection, eligible poses from both conditions supply common
 reference columns for pocket-aligned ligand (PAL) RMSD profiles. K-means

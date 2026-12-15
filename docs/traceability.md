@@ -1,7 +1,7 @@
 # Manuscript crosswalk
 
 This checkout follows the figure and table numbering of the InsPDE manuscript
-(main revision 360, supplement revision 117). Record the exact checkout with
+(main revision 361, supplement revision 118). Record the exact checkout with
 `git rev-parse HEAD`. Use the commit ID when citing or comparing results.
 
 | Article location | Evidence in this checkout | Scope |
@@ -14,7 +14,7 @@ This checkout follows the figure and table numbering of the InsPDE manuscript
 | Figures 6C, S15C, S16, Tables S6, S7 and S9 | [PDF check](../ensemble_docking/check_tables.py) | Checks 9 activities and 20 correlation coefficients against printed values. |
 | Figure 6F and S17 | [Batch 01 inputs](../ensemble_docking/provenance.json) | Five paired HMS-101 input examples. Predictions and paired structures are external. |
 | Figures 6C–F, S17–S19 | [Cluster representatives](../ensemble_docking/representatives.csv) | Cluster sizes, pose identifiers, scores, Pocket8 distances and PAL RMSD to the GT pose. |
-| IDH1 regional pockets | [Corrected residue numbers](../ensemble_docking/pocket_residues.csv) | One-based query positions and 3INM chain B positions, with residue identities. |
+| Table S8, IDH1 regional pockets | [Corrected residue numbers](../ensemble_docking/pocket_residues.csv) | One-based query positions and 3INM chain B positions, with residue identities. |
 
 ## Reading the docking counts
 
@@ -33,9 +33,11 @@ explain how Boltz2 pose recovery informed one tied choice. The [Pocket8 implemen
 selects the lowest-GlideScore representative of the largest cluster, with
 lower GlideScore breaking size ties. The [table check](../ensemble_docking/check_tables.py)
 uses one score per eligible ligand within each method and condition.
-For mapping, start from the 407-residue sequence. The two columns in the
-revision 117 Table S8 PDF are shifted by three positions relative to the
-analysis map. Use the corrected CSV above for computation.
+For mapping, start from the 407-residue sequence. Supplement revision 118 corrects both
+columns of Table S8 to match the analysis map. Each number in revision 117
+was three positions too high. The corrected table pairs InsPDE Arg106 with
+3INM chain B Arg109. The change leaves the analysis and Table S7 unchanged.
+The earlier PDF hashes are retained under `historical_docking_sources`.
 
 ## Evidence and file identity
 

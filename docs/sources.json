@@ -1,7 +1,7 @@
 {
   "manuscript": {
-    "main_revision": 360,
-    "supplement_revision": 117,
+    "main_revision": 361,
+    "supplement_revision": 118,
     "render_library": "PyMuPDF 1.27.2.3"
   },
   "supplement_sources": {
@@ -139,8 +139,16 @@
     "SI_figure_18_Pocket8_legend_rev.pdf": "14e649c2c70bc666fd7a444ac35a88093089b3fb100b62b456e65f31c15423c0",
     "SI_figure_19_Pocket8_legend_rev.pdf": "62550bddd70a30cbed694e391e123c6f82d652fa9a31597c5d888cad97c9efb7",
     "SI_tables_5_6_rev2_20261214.pdf": "6fb3c28bba6b9106a1bf9dadb6772fd01cf488a841e38693054e1907a5c24bfa",
-    "SI_tables_7_8_Pocket8.pdf": "2cafad8744b189e63d8dae30d1207cdfbae62d190a5dd53659e815aaedf66836",
     "SI_table_9_Pocket8_bold.pdf": "3cd19da54234ec56bb53301bce89c8785e6913e3f435829f71b606899235e797",
-    "Figure6_Pocket8.pdf": "ded7fbb5ffa96efb57660b8a1738c7568e08bcca8215989883ccb10470af7722"
+    "SI_tables_7_8_Pocket8_corrected.pdf": "926c6632867bb7bd90e7d256947840ddf419e8bcfbf0ef87a84e09a7df3fff2d",
+    "Figure6_Pocket8_bold.pdf": "eb2f928ddd7110967f0e88808ecaa6ccd4f1427bd38339bdc4e337e556a8dadd"
+  },
+  "historical_docking_sources": {
+    "main_360": {
+      "Figure6_Pocket8.pdf": "ded7fbb5ffa96efb57660b8a1738c7568e08bcca8215989883ccb10470af7722"
+    },
+    "supplement_117": {
+      "SI_tables_7_8_Pocket8.pdf": "2cafad8744b189e63d8dae30d1207cdfbae62d190a5dd53659e815aaedf66836"
+    }
   }
 }

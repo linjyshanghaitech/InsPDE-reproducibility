@@ -208,5 +208,27 @@
       ],
       "adaptation": "Legend omitted; panel B labels reflect up to 40 candidates and up to five KMeans5 representatives per batch, with paired seeds."
     }
+  },
+  "score_sources": {
+    "glide": {
+      "file": "candidates.sdf",
+      "field": "r_i_glide_gscore",
+      "pose_index": "One-based pose number in the task key",
+      "checked_against": "dock_lib.sdfgz",
+      "matched_poses_before_pocket8": 3324,
+      "matched_batches": 682,
+      "absolute_tolerance": 1e-08
+    },
+    "ai": {
+      "models": [
+        "physdock1",
+        "boltz2",
+        "af3",
+        "bioemu2"
+      ],
+      "file": "result.json",
+      "field": "GlideScore",
+      "configuration": "ensemble_docking/scoring/inplace.in"
+    }
   }
 }

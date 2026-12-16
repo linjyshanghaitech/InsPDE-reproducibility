@@ -33,6 +33,9 @@ and ranking. Compiler differences can change the winning path.
 - **Inputs.** [Batch 01](../ensemble_docking/provenance.json) pairs 3INM chain B
   with Lite frame 8844. Keep original batch numbers for AI seeds
   (`2026103700 + batch`). Up to five candidates per batch enter filtering.
+- **Scores.** Use the Glide SP score on each final pose. For Glide SP poses,
+  read `r_i_glide_gscore` from `candidates.sdf`. For the four AI methods,
+  use [in-place scoring](../ensemble_docking/scoring/inplace.in) on the paired receptor.
 - **Filtering.** Of 10,517 PoseBusters-valid poses with finite scores, 6,704
   pass [Pocket8](../ensemble_docking/pocket8.py). After regional backbone
   alignment, every ligand heavy atom must lie within 8 Å of a pocket protein

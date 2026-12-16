@@ -74,19 +74,40 @@
     "glide_pose_cap_per_batch": 40,
     "representatives_per_batch_at_most": 5,
     "retained_representative_slots_per_compound_per_arm": 200,
-    "final_clusters_per_input_at_most": 10,
-    "activity_cluster_winners_at_most": 5,
+    "final_clusters_per_input_at_most": 5,
+    "activity_cluster_winners_at_most": 1,
     "template_selection": "K-means on 43 aligned medoids yielded 40 clusters. The retrospective tie-break in cluster 12 used Boltz2 Top20 GT pose recovery and retained frame 9525 (batch 34) over frame 19858 (batch 28).",
     "activity_score": "Negative GlideScore of the lowest-GlideScore pose in the largest cluster. Size ties favor lower GlideScore.",
     "eligibility": "PoseBusters pass, finite GlideScore and Pocket8 <= 8 angstroms against same-region GT protein atoms.",
     "clustering": "Common PAL profile columns, separate per-condition k-means (K=5, random_state=0, n_init=50). Use singleton clusters for 1 to 5 poses.",
     "recovery": "Any cluster representative below 2 angstroms PAL RMSD to the experimental pose.",
-    "residue_map": "ensemble_docking/pocket_residues.csv"
+    "residue_map": "ensemble_docking/pocket_residues.csv",
+    "bioemu2_execution": {
+      "samples_per_task": 40,
+      "paired_across_arms": true,
+      "default_chunk_sizes": [
+        32,
+        8
+      ],
+      "batch_size_1_exceptions_by_original_batch": {
+        "1": "all",
+        "2": "all",
+        "3": [
+          "HMS_101",
+          "IDH125",
+          "IDH146",
+          "McCoy_compound_4"
+        ]
+      },
+      "tasks_at_batch_size_1": 44,
+      "tasks_at_batch_size_32": 676
+    }
   },
   "parameter_sources": {
     "af3_boltz_runner": "IDH1_R132H_crystal1_vs_InsPDE43_single_seed40_20261027/scripts/run_full_queue.py",
     "physdock_runner": "IDH1_R132H_physdock_center10_20261028/scripts/run_physdock_targetonly_full.py",
-    "bioemu2_protocol": "IDH1_R132H_BioEmu2_crystal1_vs_InsPDE43_seed40_20261028/protocol.json"
+    "bioemu2_protocol": "IDH1_R132H_BioEmu2_crystal1_vs_InsPDE43_seed40_20261028/protocol.json",
+    "bioemu2_batch32_protocol": "IDH1_R132H_BioEmu2_crystal1_vs_InsPDE43_seed40_20261028/execution_batch32_20261029/protocol.json"
   },
   "inputs": [
     {

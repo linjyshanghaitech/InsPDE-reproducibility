@@ -1,4 +1,6 @@
 model: boltz2
+accelerator: gpu
+devices: 1
 recycling_steps: 3
 sampling_steps: 200
 diffusion_samples: 40

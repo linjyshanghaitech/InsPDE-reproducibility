@@ -26,6 +26,12 @@ class DockingTests(unittest.TestCase):
         self.assertEqual(provenance["expected_formal_charge"],2)
         self.assertEqual(provenance["full_design"]["excluded_original_batches"],[27,28,31])
         self.assertEqual(len(provenance["full_design"]["retained_original_batches"]),40)
+        design=provenance["full_design"]
+        self.assertEqual(design["final_clusters_per_input_at_most"],5)
+        self.assertEqual(design["activity_cluster_winners_at_most"],1)
+        bio_run=design["bioemu2_execution"]
+        self.assertEqual(sum(bio_run["default_chunk_sizes"]),design["raw_outputs_requested_per_AI_batch"])
+        self.assertEqual(bio_run["tasks_at_batch_size_1"]+bio_run["tasks_at_batch_size_32"],9*2*40)
         for arm in ["static","ensemble"]:
             af=json.loads((ROOT/f"af3/{arm}/input.json").read_text())
             self.assertEqual(af["modelSeeds"],[provenance["example_seed"]])

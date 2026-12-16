@@ -1,5 +1,6 @@
 format: InsPDE BioEmu2 adaptation parameter record; not a native BioEmu2 CLI schema
 checkpoint: bioemu2-preview
+checkpoint_revision: dd4b0c1b69984b68edcb6200a544213be4d75242
 sequence_source: ensemble_docking/af3/static/input.json:sequences[0].protein.sequence
 protein_asym_id: A
 ligand_asym_id: L

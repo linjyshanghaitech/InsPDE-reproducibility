@@ -179,6 +179,16 @@ class TraceabilityTests(unittest.TestCase):
         self.assertEqual(len(check(a, b, c, source_rows=records)), 5)
         with self.assertRaises(ValueError):
             check(a, b, c.replace("No/No", "Yes/No", 1), source_rows=records)
+        current = "Ligand Region Method GlideScore (kcal/mol) " + re.sub(
+            r"(?<![.0-9])([0-9]+[.]000)", r"-\1", c)
+        for ligand, region in zip(LIGANDS, "AAAABBCBB"):
+            current = current.replace(ligand, f"{ligand} {region}")
+        self.assertEqual(check(a, b, current, source_rows=records),
+                         check(a, b, c, source_rows=records))
+        for bad in (current.replace(" A Glide", " B Glide", 1),
+                    current.replace("-9.000", "9.000", 1)):
+            with self.assertRaises(ValueError):
+                check(a, b, bad, source_rows=records)
         for wrong in [(a, b.replace("1.000", "0.900"), c),
                       (a, b, c.replace("9.00 ", "8.00 ", 1)),
                       (a, b, c.replace("1/5", "0/5", 1))]:

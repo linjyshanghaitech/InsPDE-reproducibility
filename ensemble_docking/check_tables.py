@@ -6,7 +6,7 @@ from pathlib import Path
 
 from scipy.stats import pearsonr, spearmanr
 
-from .pocket8 import ARMS, LIGANDS, METHODS, table_rows
+from .pocket8 import ARMS, COMPOUNDS, LIGANDS, METHODS, read_csv, table_rows
 
 NUMBER = r"-?\d+\.\d{3}"
 
@@ -45,12 +45,18 @@ def correlations(records):
 def check(s6, s7, s9, *, source_rows=None):
     """Validate printed scores and missing cells before using unrounded values."""
     records = table_rows() if source_rows is None else source_rows
+    # Earlier supplements printed negative GlideScore without a Region column.
+    regions = {}
+    if "Ligand Region Method" in s9:
+        regions = {COMPOUNDS[r["compound"]]: r["region"]
+                   for r in read_csv(Path(__file__).with_name("ligands.csv"))}
     for ligand in LIGANDS:
         name = re.escape(ligand)
         nm = float(unique(rf"{name} [0-9A-Z]{{4}} (\d+)\b", s6, f"S6 {ligand}"))
         activity = 9 - log10(nm)
-        start = unique(rf"({name} Glide SP )", s9, f"S9 {ligand}")
-        row = s9[s9.index(start) + len(ligand):].lstrip()
+        prefix = f"{ligand} {regions[ligand]}" if regions else ligand
+        start = unique(rf"({re.escape(prefix)} Glide SP )", s9, f"S9 {ligand}")
+        row = s9[s9.index(start) + len(prefix):].lstrip()
         for method in METHODS:
             pattern = (rf"{re.escape(method)} (\d+)/(\d+) ({NUMBER}|NA) / ({NUMBER}|NA) "
                        rf"(Yes|No|NA)/(Yes|No|NA)")
@@ -64,6 +70,8 @@ def check(s6, s7, s9, *, source_rows=None):
             for i, arm in enumerate(ARMS.values()):
                 key = method, ligand, arm
                 n, score, recovered, value = records[key]
+                if regions and n:
+                    score = -score
                 expected = (str(n), f"{score:.3f}" if n else "NA",
                             ("Yes" if recovered else "No") if n else "NA")
                 if (expected != (match[1+i], match[3+i], match[5+i])

@@ -2,8 +2,6 @@
 
 **InsPDE: a unified resource for comparative analysis of protein conformational ensembles from experiments and simulations**
 
-[InsPDE website](https://intpdd.slst.shanghaitech.edu.cn/inspde/home) · [Manuscript crosswalk and provenance](docs/traceability.md) · [Source fingerprints](docs/sources.json)
-
 Run the sampling example offline, calculate a constrained HOLE profile for a
 single frame, or inspect the IDH1 R132H docking inputs. Run `python -m ensemble_docking.check_tables`
 to reproduce the correlations from the bundled full-precision representatives.
